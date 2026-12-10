@@ -200,7 +200,7 @@
               : 'Selecciona la receta que quieres eliminar.' }}
             </p>
 
-            @for (receta of recetasChef; track receta.id) {
+            @for (receta of recetasChef(); track receta.id) {
               <app-tarjeta-receta
                 [receta]="receta"
                 [modo]="accion"

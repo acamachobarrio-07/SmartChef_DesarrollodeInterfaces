@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
 
-import { Receta } from '../../modelos/receta';
+import { RecetaDato } from '../../modelos/receta';
 
 @Component({
   selector: 'app-formulario-receta',
@@ -10,6 +10,6 @@ import { Receta } from '../../modelos/receta';
 export class FormularioRecetaComponent {
 
   // sino pasamos ninguna receta, el formulario es para añadir, sino modificamos
-  receta = input<Receta | null>(null);
+  receta = input<RecetaDato | null>(null);
 
 }

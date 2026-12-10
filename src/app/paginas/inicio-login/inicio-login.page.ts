@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import {
@@ -19,7 +19,8 @@ import {
 } from 'ionicons/icons';
 
 import { TarjetaRecetaComponent } from '../../componentes/tarjeta-receta/tarjeta-receta.component';
-import { RECETAS_RECOMENDADAS } from '../../datos/recetas-recomendadas';
+import { RecetaDato } from '../../modelos/receta';
+import { RecetaService } from '../../servicios/receta.service';
 import { SesionService } from '../../servicios/sesion.service';
 
 @Component({
@@ -36,11 +37,14 @@ import { SesionService } from '../../servicios/sesion.service';
     TarjetaRecetaComponent
   ]
 })
-export class InicioLoginPage {
+export class InicioLoginPage implements OnInit {
 
   sesion = inject(SesionService);
 
-  recetas = RECETAS_RECOMENDADAS;
+  private recetaService = inject(RecetaService);
+
+  // recetas que llegan de la API
+  recetas = signal<RecetaDato[]>([]);
 
   constructor() {
     addIcons({
@@ -48,6 +52,13 @@ export class InicioLoginPage {
       chevronForwardCircle,
       createOutline,
       logOutOutline
+    });
+  }
+
+  ngOnInit() {
+    // mostramos solo las tres primeras como recomendación
+    this.recetaService.listar().subscribe(pagina => {
+      this.recetas.set(pagina.content.slice(0, 3));
     });
   }
 

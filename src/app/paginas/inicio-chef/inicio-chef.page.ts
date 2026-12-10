@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import {
   IonButton,
@@ -17,9 +17,9 @@ import { TarjetaRecetaComponent } from '../../componentes/tarjeta-receta/tarjeta
 import { MenuPerfilComponent } from '../../componentes/menu-perfil/menu-perfil.component';
 import { RankingRecetasComponent } from '../../componentes/ranking-recetas/ranking-recetas.component';
 
-import { Receta } from '../../modelos/receta';
+import { RecetaDato } from '../../modelos/receta';
+import { RecetaService } from '../../servicios/receta.service';
 
-import { RECETAS_EJEMPLO } from '../../datos/recetas-ejemplo';
 import { PERFIL_CHEF } from '../../datos/perfiles';
 import { PERIODO_INFORME, RECETAS_MAS_COCINADAS, RECETAS_MAS_GUARDADAS } from '../../datos/informes';
 
@@ -53,10 +53,13 @@ import {
     RankingRecetasComponent
   ]
 })
-export class InicioChefPage {
+export class InicioChefPage implements OnInit {
+
+  private recetaService = inject(RecetaService);
 
   nombreChef = PERFIL_CHEF.nombre;
-  recetasChef = RECETAS_EJEMPLO;
+  // recetas que llegan de la API
+  recetasChef = signal<RecetaDato[]>([]);
 
   modalAnadirAbierto = false;
   anadida = false;
@@ -64,7 +67,7 @@ export class InicioChefPage {
   modalRecetasAbierto = false;
   accion: 'modificar' | 'eliminar' = 'modificar';
   pantalla = 'lista';
-  recetaSeleccionada: Receta | null = null;
+  recetaSeleccionada: RecetaDato | null = null;
 
   modalInformesAbierto = false;
   vistaInforme = 'cocinadas';
@@ -79,6 +82,12 @@ export class InicioChefPage {
       trashOutline,
       chevronForwardOutline,
       barChartOutline
+    });
+  }
+
+  ngOnInit() {
+    this.recetaService.listar().subscribe(pagina => {
+      this.recetasChef.set(pagina.content);
     });
   }
 
@@ -97,7 +106,7 @@ export class InicioChefPage {
   }
 
   // cuando pulsamos una receta pasamos a su formulario o a su aviso
-  seleccionarReceta(receta: Receta): void {
+  seleccionarReceta(receta: RecetaDato): void {
     this.recetaSeleccionada = receta;
 
     if (this.accion === 'modificar') {

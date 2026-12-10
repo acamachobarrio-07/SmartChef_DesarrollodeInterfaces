@@ -44,9 +44,9 @@
     <label>Dificultad</label>
     <select [value]="receta()?.dificultad ?? ''">
       <option value="" disabled>Selecciona una dificultad</option>
-      <option value="Fácil">Fácil</option>
-      <option value="Media">Media</option>
-      <option value="Difícil">Difícil</option>
+      <option value="FACIL">Fácil</option>
+      <option value="MEDIO">Media</option>
+      <option value="DIFICIL">Difícil</option>
     </select>
   </div>
 
@@ -66,44 +66,41 @@
 
     <label>Ingredientes</label>
 
-    @for (nombre of receta()?.ingredientes ?? ['']; track $index; let i = $index) {
+    <!-- de momento una fila vacía: los ingredientes llegarán con el detalle -->
+    <div class="ingrediente-item">
 
-      <div class="ingrediente-item">
+      <div class="ingrediente-cabecera">
+        <span>Ingrediente 1</span>
+        <button type="button" class="eliminar-ingrediente">Eliminar</button>
+      </div>
 
-        <div class="ingrediente-cabecera">
-          <span>Ingrediente {{ i + 1 }}</span>
-          <button type="button" class="eliminar-ingrediente">Eliminar</button>
+      <div class="campo-receta">
+        <label>Nombre del ingrediente</label>
+        <div class="buscador-ingrediente">
+          <input type="text" placeholder="Ej. Tomate">
+          <button type="button" class="boton-buscar-ingrediente" disabled>Buscar</button>
+        </div>
+      </div>
+
+      <div class="fila-ingrediente">
+
+        <div class="campo-receta">
+          <label>Cantidad</label>
+          <input type="number" placeholder="Ej. 200">
         </div>
 
         <div class="campo-receta">
-          <label>Nombre del ingrediente</label>
-          <div class="buscador-ingrediente">
-            <input type="text" [value]="nombre" placeholder="Ej. Tomate">
-            <button type="button" class="boton-buscar-ingrediente" disabled>Buscar</button>
-          </div>
-        </div>
-
-        <div class="fila-ingrediente">
-
-          <div class="campo-receta">
-            <label>Cantidad</label>
-            <input type="number" placeholder="Ej. 200">
-          </div>
-
-          <div class="campo-receta">
-            <label>Unidad de medida</label>
-            <select>
-              <option value="ud">Unidad</option>
-              <option value="ml">Mililitros</option>
-              <option value="g">Gramos</option>
-            </select>
-          </div>
-
+          <label>Unidad de medida</label>
+          <select>
+            <option value="ud">Unidad</option>
+            <option value="ml">Mililitros</option>
+            <option value="g">Gramos</option>
+          </select>
         </div>
 
       </div>
 
-    }
+    </div>
 
     <button type="button" class="anadir-elemento">+ Añadir ingrediente</button>
 
@@ -113,24 +110,20 @@
 
     <label>Pasos de preparación</label>
 
-    @for (paso of receta()?.pasos ?? ['']; track $index; let i = $index) {
+    <!-- de momento un paso vacío: los pasos llegarán con el detalle -->
+    <div class="paso-item">
 
-      <div class="paso-item">
-
-        <div class="paso-cabecera">
-          <span>Paso {{ i + 1 }}</span>
-          <button type="button" class="eliminar-paso">Eliminar</button>
-        </div>
-
-        <textarea
-          rows="3"
-          [value]="paso"
-          placeholder="Describe este paso...">
-        </textarea>
-
+      <div class="paso-cabecera">
+        <span>Paso 1</span>
+        <button type="button" class="eliminar-paso">Eliminar</button>
       </div>
 
-    }
+      <textarea
+        rows="3"
+        placeholder="Describe este paso...">
+      </textarea>
+
+    </div>
 
     <button type="button" class="anadir-elemento">+ Añadir paso</button>
 

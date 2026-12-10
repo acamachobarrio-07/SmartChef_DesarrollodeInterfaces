@@ -1,14 +1,16 @@
-import { Component } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CabeceraComponent } from '../../componentes/cabecera/cabecera.component';
 import {
   IonContent,
   IonIcon,
   IonSearchbar
 } from '@ionic/angular';
-import { Receta } from '../../modelos/receta';
-import {TarjetaRecetaComponent} from "../../componentes/tarjeta-receta/tarjeta-receta.component";
-import { RECETAS_RECOMENDADAS } from '../../datos/recetas-recomendadas';
+
+import { CabeceraComponent } from '../../componentes/cabecera/cabecera.component';
+import { TarjetaRecetaComponent } from '../../componentes/tarjeta-receta/tarjeta-receta.component';
+
+import { RecetaDato } from '../../modelos/receta';
+import { RecetaService } from '../../servicios/receta.service';
 
 @Component({
   selector: 'app-principal',
@@ -23,7 +25,18 @@ import { RECETAS_RECOMENDADAS } from '../../datos/recetas-recomendadas';
     CabeceraComponent
   ]
 })
-export class PrincipalPage {
-  recetas = RECETAS_RECOMENDADAS;
-}
+export class PrincipalPage implements OnInit {
 
+  private recetaService = inject(RecetaService);
+
+  // recetas que llegan de la API
+  recetas = signal<RecetaDato[]>([]);
+
+  ngOnInit() {
+    // mostramos solo las tres primeras como recomendación
+    this.recetaService.listar().subscribe(pagina => {
+      this.recetas.set(pagina.content.slice(0, 3));
+    });
+  }
+
+}

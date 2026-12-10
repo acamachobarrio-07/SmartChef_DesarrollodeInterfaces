@@ -34,6 +34,22 @@
   object-fit: contain;
 }
 
+/* SIN FOTO: CÍRCULO CON ICONO */
+
+.sin-foto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--app-campo);
+  border: 1px solid var(--app-borde);
+}
+
+.sin-foto ion-icon {
+  color: var(--ion-color-primary);
+  font-size: 42px;
+}
+
 /* INFORMACIÓN */
 
 .informacion {
@@ -83,13 +99,21 @@
   font-size: 20px;
 }
 
-/* INGREDIENTES DISPONIBLES */
+/* CALORÍAS Y RACIONES */
 
 .ingredientes {
+  display: flex;
+  align-items: center;
+  gap: 4px;
   margin: 0;
 
   color: var(--ion-text-color);
   font-size: 12px;
+}
+
+.ingredientes ion-icon {
+  color: var(--ion-color-primary);
+  font-size: 18px;
 }
 
 /* ETIQUETAS */
@@ -197,4 +221,3 @@ button.accion-eliminar {
     font-size: 12px;
   }
 }
-

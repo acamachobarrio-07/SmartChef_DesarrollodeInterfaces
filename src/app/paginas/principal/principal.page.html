@@ -19,7 +19,7 @@
       </a>
 
       <!-- tarjeta-receta componente reutilizable -->
-      @for (receta of recetas; track receta.id) {
+      @for (receta of recetas(); track receta.id) {
 
         <app-tarjeta-receta
           [receta]="receta">
