@@ -106,6 +106,28 @@ ion-content {
   object-fit: contain;
 }
 
+/* SIN FOTO: CÍRCULO CON ICONO */
+.sin-foto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--app-campo);
+  border: 1px solid var(--app-borde);
+}
+
+.sin-foto ion-icon {
+  color: var(--ion-color-primary);
+  font-size: 42px;
+}
+
+/* CARGANDO */
+.cargando {
+  display: flex;
+  justify-content: center;
+  padding: 60px 0;
+}
+
 /* INFORMACIÓN GENERAL */
 .informacion {
   min-width: 0;
