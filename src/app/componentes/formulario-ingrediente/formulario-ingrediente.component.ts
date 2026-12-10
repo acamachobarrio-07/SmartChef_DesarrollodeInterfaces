@@ -1,3 +1,4 @@
+import { Component, input } from '@angular/core';
 import {
   IonDatetime,
   IonDatetimeButton,
@@ -35,8 +36,10 @@ import { Ingrediente } from '../../modelos/ingrediente';
 })
 export class FormularioIngredienteComponent {
 
+  // ingrediente que añadimos o modificamos
   ingrediente = input.required<Ingrediente>();
 
+  // opcional, por defecto será añadir
   titulo = input<string>('Añadir ingrediente');
 
   constructor() {
