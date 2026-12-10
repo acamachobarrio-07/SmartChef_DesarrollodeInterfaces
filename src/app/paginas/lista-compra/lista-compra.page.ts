@@ -1,6 +1,6 @@
-import { Component, inject } from '@angular/core';
-import { Router } from '@angular/router';
-import { IonContent, IonIcon, IonSearchbar, IonModal } from '@ionic/angular';
+import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { IonContent, IonIcon, IonSearchbar, IonModal, IonButton, IonRouterLink } from '@ionic/angular';
 
 import { addIcons } from 'ionicons';
 import { clipboardOutline, nutritionOutline } from 'ionicons/icons';
@@ -15,6 +15,9 @@ import { LISTA_COMPRA } from '../../datos/lista-compra';
   templateUrl: './lista-compra.page.html',
   styleUrls: ['./lista-compra.page.scss'],
   imports: [
+    IonRouterLink,
+    RouterLink,
+    IonButton,
     IonContent,
     IonIcon,
     IonSearchbar,
@@ -26,28 +29,21 @@ import { LISTA_COMPRA } from '../../datos/lista-compra';
 })
 export class ListaCompraPage {
 
-  router = inject(Router);
-
   lista = LISTA_COMPRA;
 
-  // Textos de cada unidad
+  // unidades
   unidades = {
     GRAMOS: 'gramos',
     MILILITROS: 'mililitros',
     UNIDADES: 'unidades'
   };
 
-  // Es una maqueta: no se envía ningún correo, solo se muestra la confirmación
+  // modal mostrando la confirmación
   modalEnviadaAbierto = false;
   correo = 'correoprueba@smartchef.es';
 
   constructor() {
     addIcons({ clipboardOutline, nutritionOutline });
-  }
-
-  volverAlInicio(): void {
-    this.modalEnviadaAbierto = false;
-    this.router.navigate(['/app/inicio-login']);
   }
 
 }

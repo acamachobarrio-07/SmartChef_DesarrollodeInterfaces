@@ -2,10 +2,9 @@
 
   <div class="pantalla-recetas">
 
-    <!-- CABECERA REUTILIZABLE (con flecha para volver) -->
-    <app-cabecera [volver]="true"></app-cabecera>
+    <!-- cabecera reutilizable -->
+    <app-cabecera volver="/app/inicio"></app-cabecera>
 
-    <!-- BUSCADOR Y FILTROS -->
     <div class="zona-busqueda">
 
       <div class="barra-busqueda">
@@ -21,7 +20,6 @@
           type="button"
           class="boton-filtros"
           aria-label="Abrir filtros"
-          [attr.aria-expanded]="panelFiltrosAbierto"
           (click)="panelFiltrosAbierto = !panelFiltrosAbierto">
 
           <ion-icon name="menu-outline"></ion-icon>
@@ -30,68 +28,30 @@
 
       </div>
 
-      <!-- PANEL DE FILTROS -->
+      <!-- panel de filtros -->
       @if (panelFiltrosAbierto) {
 
         <div class="panel-filtros">
 
-          <!-- VEGETARIANO -->
-          <button
-            type="button"
-            class="opcion-filtro"
-            (click)="alternarFiltro('vegetariano')">
+          <!-- ahora mismo no filtra, es una maqueta -->
+          @for (filtro of filtros; track filtro.nombre) {
 
-            vegetariano
+            <button
+              type="button"
+              class="opcion-filtro"
+              (click)="alternar(filtro)">
 
-            @if (filtros.vegetariano) {
-              <span>✓</span>
-            }
+              {{ filtro.nombre }}
 
-          </button>
+              @if (filtro.marcado) {
+                <span>✓</span>
+              }
 
-          <!-- SIN GLUTEN -->
-          <button
-            type="button"
-            class="opcion-filtro"
-            (click)="alternarFiltro('sinGluten')">
+            </button>
 
-            sin gluten
+          }
 
-            @if (filtros.sinGluten) {
-              <span>✓</span>
-            }
 
-          </button>
-
-          <!-- RÁPIDO -->
-          <button
-            type="button"
-            class="opcion-filtro"
-            (click)="alternarFiltro('rapido')">
-
-            rápido
-
-            @if (filtros.rapido) {
-              <span>✓</span>
-            }
-
-          </button>
-
-          <!-- ECONÓMICO -->
-          <button
-            type="button"
-            class="opcion-filtro"
-            (click)="alternarFiltro('economico')">
-
-            económico
-
-            @if (filtros.economico) {
-              <span>✓</span>
-            }
-
-          </button>
-
-          <!-- DIFICULTAD -->
           <button
             type="button"
             class="opcion-filtro"
@@ -114,7 +74,6 @@
 
           }
 
-          <!-- TIEMPO MÁXIMO -->
           <button
             type="button"
             class="opcion-filtro"
@@ -139,7 +98,6 @@
 
           }
 
-          <!-- LIMPIAR FILTROS -->
           <button
             type="button"
             class="limpiar"
@@ -155,12 +113,11 @@
 
     </div>
 
-    <!-- LISTADO DE RECETAS -->
+    <!-- listado de recetas -->
     <section class="listado-recetas">
 
       <h1>Todas las recetas</h1>
 
-      <!-- COMPONENTE REUTILIZABLE -->
       @for (receta of recetas; track receta.id) {
 
         <app-tarjeta-receta

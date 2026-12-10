@@ -1,6 +1,4 @@
-import { Component, input, output } from '@angular/core';
 import {
-  IonButton,
   IonDatetime,
   IonDatetimeButton,
   IonIcon,
@@ -23,7 +21,6 @@ import { Ingrediente } from '../../modelos/ingrediente';
   templateUrl: './formulario-ingrediente.component.html',
   styleUrls: ['./formulario-ingrediente.component.scss'],
   imports: [
-    IonButton,
     IonDatetime,
     IonDatetimeButton,
     IonIcon,
@@ -38,16 +35,9 @@ import { Ingrediente } from '../../modelos/ingrediente';
 })
 export class FormularioIngredienteComponent {
 
-  // Ingrediente que se añade o se modifica
   ingrediente = input.required<Ingrediente>();
 
-  // Textos opcionales (por defecto, para añadir)
   titulo = input<string>('Añadir ingrediente');
-  textoBoton = input<string>('Añadir');
-
-  // Avisamos a la página padre
-  guardar = output<void>();
-  cancelar = output<void>();
 
   constructor() {
     addIcons({ nutritionOutline });

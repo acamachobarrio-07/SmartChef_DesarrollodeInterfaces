@@ -1,34 +1,40 @@
-
-<!-- PÁGINA DEL PERFIL DEL CHEF -->
-
 <ion-content>
 
-  <!-- FORMULARIO REUTILIZABLE -->
+  <!-- formulario reutilizable -->
   <app-formulario-perfil
     [datos]="datosPerfil"
-    (guardar)="guardarPerfil($event)"
-    (cerrar)="cerrarPerfil()"
-    (cambiarTema)="cambiarTema($event)">
+    volver="/inicio-chef">
+
+    <ion-button class="boton-ventana" expand="block" (click)="modalConfirmacionAbierto = true">
+      Guardar cambios
+    </ion-button>
+
   </app-formulario-perfil>
 
 </ion-content>
 
 
-<!-- MODAL DE CONFIRMACIÓN -->
-
+<!-- modal de confirmación -->
 <ion-modal
   [isOpen]="modalConfirmacionAbierto"
   [initialBreakpoint]="0.55"
   [breakpoints]="[0, 0.55, 1]"
-  (didDismiss)="alCerrarConfirmacion()">
+  (didDismiss)="modalConfirmacionAbierto = false">
 
   <ng-template>
 
     <ion-content class="ion-padding">
 
       <app-confirmacion-receta
-        mensaje="Perfil actualizado correctamente."
-        (aceptar)="aceptarConfirmacion()">
+        mensaje="Perfil actualizado correctamente.">
+        <ion-button
+          class="boton-ventana"
+          expand="block"
+          routerLink="/inicio-chef"
+          routerDirection="back"
+          (click)="modalConfirmacionAbierto = false">
+          Aceptar
+        </ion-button>
       </app-confirmacion-receta>
 
     </ion-content>

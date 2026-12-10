@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { IonContent, IonIcon, IonCard, IonCardContent, IonModal } from '@ionic/angular';
+import { IonContent, IonIcon, IonCard, IonCardContent, IonModal, IonButton } from '@ionic/angular';
 
 import { addIcons } from 'ionicons';
 import { arrowBack, arrowForward, calendarOutline } from 'ionicons/icons';
@@ -11,6 +11,7 @@ import { ConfirmacionRecetaComponent } from '../../componentes/confirmacion-rece
 import { Receta } from '../../modelos/receta';
 import { RECETAS_EJEMPLO } from '../../datos/recetas-ejemplo';
 import { PLAN_SEMANAL } from '../../datos/plan-semanal';
+import { ResumenCaloriasComponent } from '../../componentes/resumen-calorias/resumen-calorias.component';
 
 @Component({
   selector: 'app-plan-semanal',
@@ -19,12 +20,14 @@ import { PLAN_SEMANAL } from '../../datos/plan-semanal';
   imports: [
     IonContent,
     IonIcon,
+    IonButton,
     IonCard,
     IonCardContent,
     IonModal,
     CabeceraComponent,
     TarjetaComidaComponent,
-    ConfirmacionRecetaComponent
+    ConfirmacionRecetaComponent,
+    ResumenCaloriasComponent
   ]
 })
 export class PlanSemanalPage {
@@ -32,7 +35,6 @@ export class PlanSemanalPage {
   dias = PLAN_SEMANAL;
   recetas = RECETAS_EJEMPLO;
 
-  // Es una maqueta: la semana es fija y elegir receta solo muestra la confirmación
   semana = '16 - 22 de noviembre';
 
   modalRecetasAbierto = false;

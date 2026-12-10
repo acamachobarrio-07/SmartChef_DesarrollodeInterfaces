@@ -6,15 +6,12 @@
     <div class="cabecera">
 
       <!-- VOLVER A LA PANTALLA ANTERIOR -->
-      <button
-        type="button"
+      <ion-back-button
         class="boton-volver"
-        aria-label="Volver"
-        (click)="volver()">
-
-        <ion-icon name="arrow-back-outline"></ion-icon>
-
-      </button>
+        defaultHref="/app/recetas"
+        icon="arrow-back-outline"
+        text="">
+      </ion-back-button>
 
       <img
         src="assets/fotos/logo-smartchef.png"
@@ -226,7 +223,6 @@
               <button
                 type="button"
                 class="accion"
-                [attr.aria-pressed]="meGusta"
                 (click)="alternarMeGusta()">
 
                 <span>Me gusta</span>
@@ -238,7 +234,6 @@
               <button
                 type="button"
                 class="accion"
-                [attr.aria-pressed]="guardada"
                 (click)="abrirGuardar()">
 
                 <span>{{ guardada ? 'Guardada' : 'Guardar' }}</span>
@@ -315,7 +310,7 @@
 </ion-content>
 
 
-<!-- VENTANA PARA GUARDAR EN UNA COLECCIÓN -->
+<!-- modal para guardar la receta en la colección -->
 <ion-modal
   [isOpen]="modalColeccionesAbierto"
   (didDismiss)="modalColeccionesAbierto = false"
@@ -339,13 +334,13 @@
           Elige en qué colección quieres guardar esta receta.
         </p>
 
-        <!-- MISMA TARJETA QUE EN COLECCIONES, EN MODO SELECCIONAR -->
+        <!-- misma tarjeta que en colecciones en modo seleccionar -->
         <div class="cuadricula-colecciones">
           @for (coleccion of colecciones; track coleccion.id) {
             <app-tarjeta-coleccion
               [coleccion]="coleccion"
               modo="seleccionar"
-              (seleccionar)="elegirColeccion($event)">
+              (click)="elegirColeccion(coleccion)">
             </app-tarjeta-coleccion>
           }
         </div>
@@ -353,8 +348,10 @@
       } @else {
 
         <app-confirmacion-receta
-          [mensaje]="'Receta guardada en ' + coleccionElegida.nombre + '.'"
-          (aceptar)="modalColeccionesAbierto = false">
+          [mensaje]="'Receta guardada en ' + coleccionElegida.nombre + '.'">
+          <ion-button class="boton-ventana" expand="block" (click)="modalColeccionesAbierto = false">
+            Aceptar
+          </ion-button>
         </app-confirmacion-receta>
 
       }
