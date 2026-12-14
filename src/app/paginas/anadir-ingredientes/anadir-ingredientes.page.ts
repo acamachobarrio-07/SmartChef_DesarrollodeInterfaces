@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { IonContent, IonModal, IonButton } from '@ionic/angular';
-
+import { IngredienteService } from '../../servicios/ingrediente.service';
 import { CabeceraComponent } from '../../componentes/cabecera/cabecera.component';
 import { TarjetaCategoriaComponent } from '../../componentes/tarjeta-categoria/tarjeta-categoria.component';
 import { TarjetaIngredienteComponent } from '../../componentes/tarjeta-ingrediente/tarjeta-ingrediente.component';
@@ -25,7 +25,9 @@ import { INGREDIENTES } from '../../datos/ingredientes';
     ConfirmacionRecetaComponent
   ]
 })
-export class AnadirIngredientesPage {
+export class AnadirIngredientesPage implements OnInit {
+
+  private ingredienteService = inject(IngredienteService);
 
   ingredientes = INGREDIENTES;
 
@@ -61,6 +63,12 @@ export class AnadirIngredientesPage {
   modalAbierto = false;
   ingredienteSeleccionado: Ingrediente | null = null;
   anadido = false;
+
+  // PRUEBA TEMPORAL: borrar cuando se vea en la consola
+  ngOnInit(): void {
+    this.ingredienteService.buscar('', 0).subscribe(p => console.log('TODOS', p.content));
+    this.ingredienteService.buscar('tom', 0).subscribe(p => console.log('TEXTO', p.content));
+  }
 
   get ingredientesCategoria(): Ingrediente[] {
     return this.ingredientes.filter(
