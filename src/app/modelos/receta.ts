@@ -1,12 +1,12 @@
 import { Ingrediente } from './ingrediente';
 
-// Ingrediente de una receta con su cantidad (en la unidad del ingrediente)
+// ingrediente de una receta con su cantidad
 export interface IngredienteReceta {
   ingrediente: Ingrediente;
   cantidad: number;
 }
 
-// Receta de los datos de ejemplo (la siguen usando las pantallas sin conectar)
+// receta de los datos de ejemplo
 export interface Receta {
   id: number;
   nombre: string;
@@ -28,7 +28,7 @@ export interface Receta {
   calorias?: number;
 }
 
-// GET /recetas : cada receta de la página (RecetaResponse)
+// cada receta de la página
 export interface RecetaDato {
   id: number;
   nombre: string;
@@ -39,7 +39,7 @@ export interface RecetaDato {
   dificultad: 'FACIL' | 'MEDIO' | 'DIFICIL' | null;
 }
 
-// IngredienteRecetaResponse en nuestra API
+// IngredienteRecetaResponse
 export interface IngredienteRecetaDato {
   idIngrediente: number;
   nombre: string;
@@ -47,13 +47,13 @@ export interface IngredienteRecetaDato {
   tipoCantidad: 'GRAMOS' | 'MILILITROS' | 'UNIDADES';
 }
 
-// PasoRecetaResponse en nuestra API
+// PasoRecetaResponse
 export interface PasoDato {
   numero: number;
   descripcion: string;
 }
 
-// RecetaDetalleResponse en nuestra API
+// RecetaDetalleResponse
 export interface RecetaDetalle {
   receta: RecetaDato;
   costePorRacion: number | null;
@@ -66,7 +66,7 @@ export interface RecetaDetalle {
 }
 
 
-// Filtros que aplicamos en RecetaRequest
+// filtros
 export interface FiltrosRecetas {
   dificultad: string;
   tiempoMax: number | null;
@@ -74,4 +74,27 @@ export interface FiltrosRecetas {
   sinGluten: boolean;
   rapido: boolean;
   economico: boolean;
+}
+
+// IngredienteRecetaRequest
+export interface IngredienteRecetaRequest {
+  idIngrediente: number | null;
+  cantidad: number | null;
+}
+
+// PasoRecetaRequest
+export interface PasoRecetaRequest {
+  numero: number;
+  descripcion: string;
+}
+
+// POST /recetas (GuardarRecetaRequest)
+export interface RecetaRequest {
+  nombre: string;
+  descripcion: string;
+  raciones: number | null;
+  tiempo: number | null;
+  dificultad: 'FACIL' | 'MEDIO' | 'DIFICIL' | '';
+  ingredientes: IngredienteRecetaRequest[];
+  pasos: PasoRecetaRequest[];
 }

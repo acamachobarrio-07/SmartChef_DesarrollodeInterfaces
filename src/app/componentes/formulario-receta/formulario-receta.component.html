@@ -16,8 +16,17 @@
     <label>Título de la receta</label>
     <input
       type="text"
-      [value]="receta()?.nombre ?? ''"
+      [ngModel]="formulario().nombre"
       placeholder="Ej. Ensalada César">
+  </div>
+
+  <div class="campo-receta">
+    <label>Descripción</label>
+    <textarea
+      rows="2"
+      [(ngModel)]="formulario().descripcion"
+      placeholder="Cuenta brevemente cómo es la receta...">
+    </textarea>
   </div>
 
   <div class="fila-campos">

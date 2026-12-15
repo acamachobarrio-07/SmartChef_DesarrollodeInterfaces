@@ -1,15 +1,6 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import {
-  IonButton,
-  IonContent,
-  IonIcon,
-  IonLabel,
-  IonModal,
-  IonPopover,
-  IonSegment,
-  IonSegmentButton
-} from '@ionic/angular';
+import {IonButton, IonContent, IonIcon, IonLabel, IonModal, IonNote, IonPopover, IonSegment, IonSegmentButton, ToastController} from '@ionic/angular';
 
 import { FormularioRecetaComponent } from '../../componentes/formulario-receta/formulario-receta.component';
 import { ConfirmacionRecetaComponent } from '../../componentes/confirmacion-receta/confirmacion-receta.component';
@@ -17,7 +8,7 @@ import { TarjetaRecetaComponent } from '../../componentes/tarjeta-receta/tarjeta
 import { MenuPerfilComponent } from '../../componentes/menu-perfil/menu-perfil.component';
 import { RankingRecetasComponent } from '../../componentes/ranking-recetas/ranking-recetas.component';
 
-import { RecetaDato } from '../../modelos/receta';
+import { RecetaDato, RecetaRequest } from '../../modelos/receta';
 import { RecetaService } from '../../servicios/receta.service';
 
 import { PERFIL_CHEF } from '../../datos/perfiles';
@@ -43,6 +34,7 @@ import {
     IonIcon,
     IonLabel,
     IonModal,
+    IonNote,
     IonPopover,
     IonSegment,
     IonSegmentButton,
@@ -55,14 +47,18 @@ import {
 })
 export class InicioChefPage implements OnInit {
 
+  private toastCtrl = inject(ToastController);
   private recetaService = inject(RecetaService);
 
   nombreChef = PERFIL_CHEF.nombre;
-  // recetas que llegan de la API
+
   recetasChef = signal<RecetaDato[]>([]);
 
-  modalAnadirAbierto = false;
-  anadida = false;
+  modalAnadirAbierto = signal(false);
+  guardando = signal(false);
+  errorFormulario = signal('');
+
+  formulario: RecetaRequest = this.vacio();
 
   modalRecetasAbierto = false;
   accion: 'modificar' | 'eliminar' = 'modificar';
@@ -86,15 +82,36 @@ export class InicioChefPage implements OnInit {
   }
 
   ngOnInit() {
+    this.cargar();
+  }
+
+  cargar(): void {
     this.recetaService.listar().subscribe(pagina => {
       this.recetasChef.set(pagina.content);
     });
   }
 
-  // modal de añadir recetas
   abrirAnadir(): void {
-    this.anadida = false;
-    this.modalAnadirAbierto = true;
+    this.formulario = this.vacio();
+    this.errorFormulario.set('');
+    this.modalAnadirAbierto.set(true);
+  }
+
+  guardar(): void {
+    this.guardando.set(true);
+
+    this.recetaService.crear(this.formulario).subscribe({
+      next: () => {
+        this.guardando.set(false);
+        this.modalAnadirAbierto.set(false);   // cerrar
+        this.cargar();                        // recargar la lista
+        this.avisar('Receta creada');
+      },
+      error: err => {
+        this.guardando.set(false);
+        this.errorFormulario.set(err.error?.detail ?? 'No se ha podido guardar');
+      }
+    });
   }
 
   // abrimos la lista de las recetas para modificar o eliminar
@@ -105,14 +122,40 @@ export class InicioChefPage implements OnInit {
     this.modalRecetasAbierto = true;
   }
 
-  // cuando pulsamos una receta pasamos a su formulario o a su aviso
   seleccionarReceta(receta: RecetaDato): void {
     this.recetaSeleccionada = receta;
 
     if (this.accion === 'modificar') {
+      // el formulario se abre con los datos que ya tenemos de la receta
+      this.formulario = {
+        ...this.vacio(),
+        nombre: receta.nombre,
+        descripcion: receta.descripcion ?? '',
+        tiempo: receta.tiempo,
+        raciones: receta.raciones,
+        dificultad: receta.dificultad ?? ''
+      };
       this.pantalla = 'formulario';
     } else {
       this.pantalla = 'aviso';
     }
+  }
+
+  // formulario vacío: una fila de ingrediente y un paso para empezar
+  private vacio(): RecetaRequest {
+    return {
+      nombre: '',
+      descripcion: '',
+      raciones: null,
+      tiempo: null,
+      dificultad: '',
+      ingredientes: [{ idIngrediente: null, cantidad: null }],
+      pasos: [{ numero: 1, descripcion: '' }]
+    };
+  }
+
+  private async avisar(mensaje: string) {
+    const toast = await this.toastCtrl.create({ message: mensaje, duration: 2000, color: 'success' });
+    await toast.present();
   }
 }
