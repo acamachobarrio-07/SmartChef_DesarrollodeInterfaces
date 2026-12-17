@@ -10,7 +10,7 @@ import { Pagina } from '../modelos/pagina';
 export class RecetaService {
 
   private http = inject(HttpClient);
-  private url = `${environment.apiUrl}/recetas`;   // → /api/v1/recetas
+  private url = `${environment.apiUrl}/recetas`;
 
   listar(): Observable<Pagina<RecetaDato>> {
     return this.http.get<Pagina<RecetaDato>>(this.url);
