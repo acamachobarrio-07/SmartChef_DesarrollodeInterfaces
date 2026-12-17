@@ -48,7 +48,13 @@ export class RecetaService {
   }
 
   crear(datos: RecetaRequest): Observable<RecetaDato> {
-    return this.http.post<RecetaDato>(this.url, datos);
+    return this.http.post<RecetaDato>(this.url, datos, {
+    });
+  }
+
+  actualizar(id:number, datos: RecetaRequest): Observable<RecetaDato> {
+    return this.http.put<RecetaDato>(`${this.url}/${id}`, datos, {
+    });
   }
 
 }

@@ -246,12 +246,69 @@
   cursor: not-allowed;
 }
 
+/* RESULTADOS DEL BUSCADOR */
+
+.resultados-ingrediente {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  background: var(--app-campo);
+  border: 1px solid var(--app-borde);
+  border-radius: 12px;
+}
+
+.resultados-ingrediente button {
+  padding: 11px 12px;
+
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--app-borde);
+
+  color: var(--ion-text-color);
+  font-family: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.resultados-ingrediente button:last-child {
+  border-bottom: none;
+}
+
+.resultados-ingrediente p {
+  margin: 0;
+  padding: 11px 12px;
+
+  color: var(--ion-color-medium);
+  font-size: 13px;
+}
+
 /* CANTIDAD Y UNIDAD */
 
 .fila-ingrediente {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
+}
+
+/* UNIDAD DEL INGREDIENTE */
+
+.unidad-ingrediente {
+  display: flex;
+  align-items: center;
+
+  min-height: 45px;
+  margin: 0;
+  padding: 0 12px;
+  box-sizing: border-box;
+
+  background: var(--app-campo);
+  border: 1px solid var(--app-borde);
+  border-radius: 12px;
+
+  color: var(--ion-color-medium);
+  font-size: 14px;
 }
 
 /* TARJETA DE CADA PASO */
@@ -396,6 +453,24 @@
   .campo-receta input[type="file"]::file-selector-button {
     background: #245843;
     color: #ffffff;
+  }
+
+  /* RESULTADOS DEL BUSCADOR Y UNIDAD */
+
+  .resultados-ingrediente,
+  .unidad-ingrediente {
+    background: #333333;
+    border-color: #555555;
+  }
+
+  .resultados-ingrediente button {
+    color: #ffffff;
+    border-bottom-color: #555555;
+  }
+
+  .resultados-ingrediente p,
+  .unidad-ingrediente {
+    color: #b5b5b5;
   }
 
   /* TARJETAS DE INGREDIENTES */

@@ -139,41 +139,40 @@
 
 
 <!-- VENTANA PARA AÑADIR RECETAS -->
-<!--<ion-modal-->
-<!--  [isOpen]="modalAnadirAbierto"-->
-<!--  [initialBreakpoint]="0.85"-->
-<!--  [breakpoints]="[0, 0.85, 1]"-->
-<!--  (didDismiss)="modalAnadirAbierto = false">-->
+<ion-modal
+  [isOpen]="modalAnadirAbierto()"
+  [initialBreakpoint]="0.85"
+  [breakpoints]="[0, 0.85, 1]"
+  (didDismiss)="modalAnadirAbierto.set(false)">
 
-<!--  <ng-template>-->
+  <ng-template>
 
-<!--    <ion-content class="ion-padding">-->
+    <ion-content class="ion-padding">
 
-<!--      @if (!anadida) {-->
+      <app-formulario-receta [receta]="recetaEditando()" [formulario]="formulario">
 
-<!--        <app-formulario-receta>-->
-<!--          <ion-button class="boton-ventana" expand="block" (click)="anadida = true">Guardar receta</ion-button>-->
-<!--          <ion-button class="boton-ventana" expand="block" fill="clear" (click)="modalAnadirAbierto = false">Cancelar</ion-button>-->
-<!--        </app-formulario-receta>-->
+        @if (errorFormulario()) {
+          <ion-note color="danger">{{ errorFormulario() }}</ion-note>
+        }
 
-<!--      } @else {-->
+        <ion-button
+          class="boton-ventana"
+          expand="block"
+          (click)="guardar()"
+          [disabled]="formulario.nombre.trim() === '' || guardando()">
+          {{ idEditando === null ? 'Guardar receta' : 'Guardar cambios' }}
+        </ion-button>
+        <ion-button class="boton-ventana" expand="block" fill="clear" (click)="modalAnadirAbierto.set(false)">Cancelar</ion-button>
 
-<!--        <app-confirmacion-receta mensaje="Receta añadida correctamente.">-->
-<!--          <ion-button class="boton-ventana" expand="block" (click)="modalAnadirAbierto = false">-->
-<!--            Aceptar-->
-<!--          </ion-button>-->
-<!--        </app-confirmacion-receta>-->
+      </app-formulario-receta>
 
-<!--      }-->
+    </ion-content>
 
-<!--    </ion-content>-->
+  </ng-template>
 
-<!--  </ng-template>-->
+</ion-modal>
 
-<!--</ion-modal>-->
-
-
-<!-- VENTANA PARA MODIFICAR O ELIMINAR (lista → formulario o aviso → confirmación) -->
+<!-- VENTANA PARA MODIFICAR O ELIMINAR (lista → aviso → confirmación) -->
 <ion-modal
   [isOpen]="modalRecetasAbierto"
   [initialBreakpoint]="0.9"
@@ -214,20 +213,9 @@
 
         }
 
-        @case ('formulario') {
-
-          <!-- 2A. FORMULARIO PARA MODIFICAR -->
-
-          <app-formulario-receta [(receta)]="recetaSeleccionada">
-            <ion-button class="boton-ventana" expand="block" (click)="pantalla = 'hecho'">Guardar cambios</ion-button>
-            <ion-button class="boton-ventana" expand="block" fill="clear" (click)="pantalla = 'lista'">Volver a la lista</ion-button>
-          </app-formulario-receta>
-
-        }
-
         @case ('aviso') {
 
-          <!-- 2B. AVISO ANTES DE ELIMINAR -->
+          <!-- AVISO ANTES DE ELIMINAR -->
 
           <div class="aviso-eliminar">
 
@@ -268,10 +256,7 @@
 
         @case ('hecho') {
 
-          <!-- 3. CONFIRMACIÓN (es una maqueta: la receta no cambia ni se borra) -->
-
-          <app-confirmacion-receta
-            [mensaje]="accion === 'modificar' ? 'Receta modificada correctamente.' : 'Receta eliminada correctamente.'">
+          <app-confirmacion-receta mensaje="Receta eliminada correctamente.">
             <ion-button class="boton-ventana" expand="block" (click)="modalRecetasAbierto = false">
               Aceptar
             </ion-button>
@@ -286,8 +271,6 @@
   </ng-template>
 
 </ion-modal>
-
-
 <!-- MODAL DE INFORMES -->
 <ion-modal
   [isOpen]="modalInformesAbierto"

@@ -1,45 +1,32 @@
 import { Component, inject, input, OnInit, signal } from '@angular/core';
-import {FormsModule} from '@angular/forms';
+import { FormsModule } from '@angular/forms';
 
-import { RecetaDato, RecetaRequest } from '../../modelos/receta';
-import {IngredienteDato} from "../../modelos/ingrediente";
-import {IngredienteService} from "../../servicios/ingrediente.service";
-import {RecetaService} from "../../servicios/receta.service";
+import { RecetaDetalle, RecetaRequest } from '../../modelos/receta';
+import { IngredienteDato } from '../../modelos/ingrediente';
+import { IngredienteService } from '../../servicios/ingrediente.service';
 
 @Component({
   selector: 'app-formulario-receta',
   templateUrl: './formulario-receta.component.html',
-  imports: [
-    FormsModule
-  ],
-  styleUrls: ['./formulario-receta.component.scss']
+  styleUrls: ['./formulario-receta.component.scss'],
+  imports: [FormsModule]
 })
 export class FormularioRecetaComponent implements OnInit {
 
-  private ingredienteService = inject(IngredienteService); // 1. pedimos el servicio
+  private ingredienteService = inject(IngredienteService);
 
   // sino pasamos ninguna receta, el formulario es para añadir, sino modificamos
-  receta = input.required<RecetaDato>();
+  receta = input<RecetaDetalle | null>(null);
 
-  formulario= signal<RecetaRequest>(
-    {
-      "nombre": "",
-      "descripcion": "",
-      "raciones": null,
-      "tiempo": null,
-      "dificultad": "",
-      "ingredientes": [],
-      "pasos": []
-    });
+  formulario = input.required<RecetaRequest>();
 
   textos: string[] = [];
 
   unidades: string[] = [];
 
   //fila en la que se esta buscando y lo que ha devuelto la API
-
-  filaBuscando = signal<number | null >(null)
-  resultados=signal<IngredienteDato[]>([]);
+  filaBuscando = signal<number | null>(null);
+  resultados = signal<IngredienteDato[]>([]);
 
   tiposCantidad = {
     GRAMOS: 'gramos',
@@ -48,15 +35,15 @@ export class FormularioRecetaComponent implements OnInit {
   };
 
   ngOnInit() {
+    const receta = this.receta();
 
-    this.textos=this.formulario().ingredientes.map(()=>'');
-    this.unidades=this.formulario().ingredientes.map(()=>'');
-    console.log("Mostrando receta");
-    if(this.receta()){
-      console.log("No hay encontrado");
+    if (receta) {
+      this.textos = receta.ingredientes.map(i => i.nombre);
+      this.unidades = receta.ingredientes.map(i => this.tiposCantidad[i.tipoCantidad]);
+    } else {
+      this.textos = this.formulario().ingredientes.map(() => '');
+      this.unidades = this.formulario().ingredientes.map(() => '');
     }
-    console.log(this.receta());
-
   }
 
   // ingrediente
@@ -68,7 +55,6 @@ export class FormularioRecetaComponent implements OnInit {
     });
   }
 
-  // al pulsar un resultado guardamos su id
   elegirIngrediente(fila: number, ingrediente: IngredienteDato): void {
     this.formulario().ingredientes[fila].idIngrediente = ingrediente.id;
     this.textos[fila] = ingrediente.nombre;

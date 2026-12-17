@@ -16,7 +16,7 @@
     <label>Título de la receta</label>
     <input
       type="text"
-      [ngModel]="formulario().nombre"
+      [(ngModel)]="formulario().nombre"
       placeholder="Ej. Ensalada César">
   </div>
 
@@ -35,7 +35,7 @@
       <label>Tiempo (min)</label>
       <input
         type="number"
-        [value]="receta()?.tiempo ?? ''"
+        [(ngModel)]="formulario().tiempo"
         placeholder="30">
     </div>
 
@@ -43,7 +43,7 @@
       <label>N.º de raciones</label>
       <input
         type="number"
-        [value]="receta()?.raciones ?? ''"
+        [(ngModel)]="formulario().raciones"
         placeholder="4">
     </div>
 
@@ -51,7 +51,7 @@
 
   <div class="campo-receta">
     <label>Dificultad</label>
-    <select [value]="receta()?.dificultad ?? ''">
+    <select [(ngModel)]="formulario().dificultad">
       <option value="" disabled>Selecciona una dificultad</option>
       <option value="FACIL">Fácil</option>
       <option value="MEDIO">Media</option>
@@ -75,43 +75,60 @@
 
     <label>Ingredientes</label>
 
-    <!-- de momento una fila vacía: los ingredientes llegarán con el detalle -->
-    <div class="ingrediente-item">
+    @for (item of formulario().ingredientes; track $index; let i = $index) {
 
-      <div class="ingrediente-cabecera">
-        <span>Ingrediente 1</span>
-        <button type="button" class="eliminar-ingrediente">Eliminar</button>
-      </div>
+      <div class="ingrediente-item">
 
-      <div class="campo-receta">
-        <label>Nombre del ingrediente</label>
-        <div class="buscador-ingrediente">
-          <input type="text" placeholder="Ej. Tomate">
-          <button type="button" class="boton-buscar-ingrediente" disabled>Buscar</button>
-        </div>
-      </div>
-
-      <div class="fila-ingrediente">
-
-        <div class="campo-receta">
-          <label>Cantidad</label>
-          <input type="number" placeholder="Ej. 200">
+        <div class="ingrediente-cabecera">
+          <span>Ingrediente {{ i + 1 }}</span>
+          @if (formulario().ingredientes.length > 1) {
+            <button type="button" class="eliminar-ingrediente" (click)="eliminarIngrediente(i)">Eliminar</button>
+          }
         </div>
 
         <div class="campo-receta">
-          <label>Unidad de medida</label>
-          <select>
-            <option value="ud">Unidad</option>
-            <option value="ml">Mililitros</option>
-            <option value="g">Gramos</option>
-          </select>
+          <label>Nombre del ingrediente</label>
+          <div class="buscador-ingrediente">
+            <input
+              type="text"
+              [(ngModel)]="textos[i]"
+              (keyup.enter)="buscarIngrediente(i)"
+              placeholder="Ej. Tomate">
+            <button type="button" class="boton-buscar-ingrediente" (click)="buscarIngrediente(i)">Buscar</button>
+          </div>
+
+          @if (filaBuscando() === i) {
+            <div class="resultados-ingrediente">
+              @for (ingrediente of resultados(); track ingrediente.id) {
+                <button type="button" (click)="elegirIngrediente(i, ingrediente)">
+                  {{ ingrediente.nombre }}
+                </button>
+              } @empty {
+                <p>No hay ingredientes con ese nombre.</p>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="fila-ingrediente">
+
+          <div class="campo-receta">
+            <label>Cantidad</label>
+            <input type="number" [(ngModel)]="item.cantidad" placeholder="Ej. 200">
+          </div>
+
+          <div class="campo-receta">
+            <label>Unidad de medida</label>
+            <p class="unidad-ingrediente">{{ unidades[i] || 'Elige un ingrediente' }}</p>
+          </div>
+
         </div>
 
       </div>
 
-    </div>
+    }
 
-    <button type="button" class="anadir-elemento">+ Añadir ingrediente</button>
+    <button type="button" class="anadir-elemento" (click)="anadirIngrediente()">+ Añadir ingrediente</button>
 
   </div>
 
@@ -119,22 +136,28 @@
 
     <label>Pasos de preparación</label>
 
-    <!-- de momento un paso vacío: los pasos llegarán con el detalle -->
-    <div class="paso-item">
+    @for (paso of formulario().pasos; track $index; let i = $index) {
 
-      <div class="paso-cabecera">
-        <span>Paso 1</span>
-        <button type="button" class="eliminar-paso">Eliminar</button>
+      <div class="paso-item">
+
+        <div class="paso-cabecera">
+          <span>Paso {{ paso.numero }}</span>
+          @if (formulario().pasos.length > 1) {
+            <button type="button" class="eliminar-paso" (click)="eliminarPaso(i)">Eliminar</button>
+          }
+        </div>
+
+        <textarea
+          rows="3"
+          [(ngModel)]="paso.descripcion"
+          placeholder="Describe este paso...">
+        </textarea>
+
       </div>
 
-      <textarea
-        rows="3"
-        placeholder="Describe este paso...">
-      </textarea>
+    }
 
-    </div>
-
-    <button type="button" class="anadir-elemento">+ Añadir paso</button>
+    <button type="button" class="anadir-elemento" (click)="anadirPaso()">+ Añadir paso</button>
 
   </div>
 

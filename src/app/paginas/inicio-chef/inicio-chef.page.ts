@@ -8,7 +8,7 @@ import { TarjetaRecetaComponent } from '../../componentes/tarjeta-receta/tarjeta
 import { MenuPerfilComponent } from '../../componentes/menu-perfil/menu-perfil.component';
 import { RankingRecetasComponent } from '../../componentes/ranking-recetas/ranking-recetas.component';
 
-import { RecetaDato, RecetaRequest } from '../../modelos/receta';
+import { RecetaDato, RecetaDetalle, RecetaRequest } from '../../modelos/receta';
 import { RecetaService } from '../../servicios/receta.service';
 
 import { PERFIL_CHEF } from '../../datos/perfiles';
@@ -39,10 +39,10 @@ import {
     IonSegment,
     IonSegmentButton,
     FormularioRecetaComponent,
-    ConfirmacionRecetaComponent,
-    TarjetaRecetaComponent,
     MenuPerfilComponent,
-    RankingRecetasComponent
+    RankingRecetasComponent,
+    ConfirmacionRecetaComponent,
+    TarjetaRecetaComponent
   ]
 })
 export class InicioChefPage implements OnInit {
@@ -59,6 +59,8 @@ export class InicioChefPage implements OnInit {
   errorFormulario = signal('');
 
   formulario: RecetaRequest = this.vacio();
+  idEditando: number | null = null;
+  recetaEditando = signal<RecetaDetalle | null>(null);
 
   modalRecetasAbierto = false;
   accion: 'modificar' | 'eliminar' = 'modificar';
@@ -92,22 +94,54 @@ export class InicioChefPage implements OnInit {
   }
 
   abrirAnadir(): void {
+    this.idEditando=null;
+    this.recetaEditando.set(null);
     this.formulario = this.vacio();
     this.errorFormulario.set('');
     this.modalAnadirAbierto.set(true);
   }
 
+  editar(receta: RecetaDato): void {
+    this.modalRecetasAbierto = false;
+
+    this.recetaService.obtener(receta.id).subscribe(detalle => {
+      this.idEditando = receta.id;
+      this.recetaEditando.set(detalle);
+
+      // de lo que se recibe a lo que se envía
+      this.formulario = {
+        nombre: detalle.receta.nombre,
+        descripcion: detalle.receta.descripcion ?? '',
+        raciones: detalle.receta.raciones,
+        tiempo: detalle.receta.tiempo,
+        dificultad: detalle.receta.dificultad ?? '',
+        ingredientes: detalle.ingredientes.map(i => ({ idIngrediente: i.idIngrediente, cantidad: i.cantidad })),
+        pasos: detalle.pasos.map(p => ({ numero: p.numero, descripcion: p.descripcion }))
+      };
+
+      this.errorFormulario.set('');
+      this.modalAnadirAbierto.set(true);
+    });
+  }
+
   guardar(): void {
     this.guardando.set(true);
+    console.log('ENVIANDO', this.formulario);
 
-    this.recetaService.crear(this.formulario).subscribe({
-      next: () => {
+    const peticion = this.idEditando === null
+      ? this.recetaService.crear(this.formulario)
+      : this.recetaService.actualizar(this.idEditando, this.formulario);
+
+    peticion.subscribe({
+      next: receta => {
+        console.log('CREADA', receta);
         this.guardando.set(false);
-        this.modalAnadirAbierto.set(false);   // cerrar
-        this.cargar();                        // recargar la lista
-        this.avisar('Receta creada');
+        this.modalAnadirAbierto.set(false);
+        this.cargar();
+        this.avisar(this.idEditando === null ? 'Receta creada' : 'Cambios guardados');
       },
       error: err => {
+        console.log('ERROR', err);
         this.guardando.set(false);
         this.errorFormulario.set(err.error?.detail ?? 'No se ha podido guardar');
       }
@@ -126,16 +160,7 @@ export class InicioChefPage implements OnInit {
     this.recetaSeleccionada = receta;
 
     if (this.accion === 'modificar') {
-      // el formulario se abre con los datos que ya tenemos de la receta
-      this.formulario = {
-        ...this.vacio(),
-        nombre: receta.nombre,
-        descripcion: receta.descripcion ?? '',
-        tiempo: receta.tiempo,
-        raciones: receta.raciones,
-        dificultad: receta.dificultad ?? ''
-      };
-      this.pantalla = 'formulario';
+      this.editar(receta);
     } else {
       this.pantalla = 'aviso';
     }
