@@ -47,14 +47,26 @@ export class RecetaService {
     return this.http.get<RecetaDetalle>(`${this.url}/${id}`);
   }
 
+  //crear receta
   crear(datos: RecetaRequest): Observable<RecetaDato> {
     return this.http.post<RecetaDato>(this.url, datos, {
     });
   }
 
+  //update receta
+
   actualizar(id:number, datos: RecetaRequest): Observable<RecetaDato> {
     return this.http.put<RecetaDato>(`${this.url}/${id}`, datos, {
     });
   }
+
+  // retirar una receta path
+  cambiarEstado(id:number): Observable<void> {
+    return this.http.patch<void>(`${this.url}/${id}`, {});
+  }
+
+  // retirar(id: number): Observable<void> {
+  //   return this.http.patch<void>(`${this.url}/${id}`, {});
+  // }
 
 }

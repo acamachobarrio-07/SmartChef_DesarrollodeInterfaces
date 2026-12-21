@@ -11,8 +11,8 @@ import { RankingRecetasComponent } from '../../componentes/ranking-recetas/ranki
 import { RecetaDato, RecetaDetalle, RecetaRequest } from '../../modelos/receta';
 import { RecetaService } from '../../servicios/receta.service';
 
-import { PERFIL_CHEF } from '../../datos/perfiles';
 import { PERIODO_INFORME, RECETAS_MAS_COCINADAS, RECETAS_MAS_GUARDADAS } from '../../datos/informes';
+import { AuthService } from '../../servicios/auth.service';
 
 import { addIcons } from 'ionicons';
 import {
@@ -49,8 +49,9 @@ export class InicioChefPage implements OnInit {
 
   private toastCtrl = inject(ToastController);
   private recetaService = inject(RecetaService);
+  private authService = inject(AuthService);
 
-  nombreChef = PERFIL_CHEF.nombre;
+  nombreChef = this.authService.nombre(); //nombre de usuario pillandolo de authService
 
   recetasChef = signal<RecetaDato[]>([]);
 
@@ -183,4 +184,16 @@ export class InicioChefPage implements OnInit {
     const toast = await this.toastCtrl.create({ message: mensaje, duration: 2000, color: 'success' });
     await toast.present();
   }
+
+  eliminar(): void {
+    if(!this.recetaSeleccionada) return;
+
+    this.recetaService.cambiarEstado(this.recetaSeleccionada.id).subscribe({
+      next:() => {
+        this.cargar();
+        this.pantalla = 'listo';
+    },
+      error: err => this.avisar(err.error?.detail ?? 'No se ha podido eliminar')});
+    }
+
 }

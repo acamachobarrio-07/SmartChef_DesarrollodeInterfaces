@@ -44,6 +44,7 @@ export class LoginPage {
 
     this.authService.login(this.datos).subscribe({
       next: respuesta => {
+        console.log(respuesta);
         this.authService.guardarToken(respuesta.token);
         this.sesion.iniciarSesion();
         this.entrando.set(false);

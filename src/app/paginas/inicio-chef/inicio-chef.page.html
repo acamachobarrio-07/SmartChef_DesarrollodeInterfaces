@@ -15,14 +15,17 @@
         id="boton-perfil-chef"
         class="avatar"
         aria-label="Abrir menú de perfil">
-        A
+      <!--primer caracter del nombre de usuario-->
+        {{ nombreChef.charAt(0).toUpperCase() }}
+
       </button>
 
     </header>
 
     <section class="bienvenida">
 
-      <h1>Hola Ana</h1>
+    <!--insertar directamente el nombre del chef dependiendo de quien realizara el login-->
+      <h1>Hola {{ nombreChef }}</h1>
 
       <h2>Estás en el modo chef.</h2>
 
@@ -93,7 +96,7 @@
 
       </button>
 
-      <!-- informes de las recetas (endpoint nº16) -->
+      <!-- informes de las recetas-->
       <button
         type="button"
         class="opcion opcion-informes"
@@ -244,7 +247,7 @@
               <button
                 type="button"
                 class="boton-confirmar-eliminar"
-                (click)="pantalla = 'hecho'">
+                (click)="eliminar()">
                 Eliminar receta
               </button>
 
@@ -254,7 +257,7 @@
 
         }
 
-        @case ('hecho') {
+        @case ('listo') {
 
           <app-confirmacion-receta mensaje="Receta eliminada correctamente.">
             <ion-button class="boton-ventana" expand="block" (click)="modalRecetasAbierto = false">

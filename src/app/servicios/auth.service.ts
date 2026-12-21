@@ -11,11 +11,20 @@ export class AuthService {
   login(datos: LoginRequest): Observable<TokenRespuesta> {
     return this.http.post<TokenRespuesta>(`${this.url}/login`, datos);
   }
+
   registro(datos: RegistroRequest): Observable<void> {
     return this.http.post<void>(`${this.url}/registro`, datos);
   }
+
   guardarToken(token: string) { localStorage.setItem('token', token); }
   token(): string | null { return localStorage.getItem('token'); }
   logueado(): boolean { return this.token() !== null; }
   cerrarSesion() { localStorage.removeItem('token'); }
+
+  nombre(): string {
+    const token = this.token();
+    if (!token) return '';
+    const json = atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'));
+    return JSON.parse(json).sub ?? '';
+  }
 }
