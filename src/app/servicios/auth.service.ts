@@ -27,4 +27,16 @@ export class AuthService {
     const json = atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'));
     return JSON.parse(json).sub ?? '';
   }
+
+  roles(): string[] {
+    const token = this.token();
+    if (!token) return [];
+    const json = atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'));
+    const rol = JSON.parse(json).rol;
+    return rol ? [rol] : [];
+  }
+  tieneRol(rol: string): boolean {
+    return this.roles().includes(rol);
+  }
+
 }

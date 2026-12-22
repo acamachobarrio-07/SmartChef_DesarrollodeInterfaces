@@ -30,10 +30,15 @@ export class LoginChefPage {
     this.authService.login(this.datos).subscribe({
       next: respuesta => {
         this.authService.guardarToken(respuesta.token);
-        this.sesion.iniciarSesion();
         this.entrando.set(false);
-        this.router.navigateByUrl('/inicio-chef', { replaceUrl: true });
-      },
+
+        if (!this.authService.tieneRol('CHEF')) {
+          this.authService.cerrarSesion();
+          this.error.set('Esta cuenta no es de chef');
+          return;
+        }
+
+        },
       error: () => {
         this.entrando.set(false);
         this.error.set('Usuario o contraseña incorrectos');

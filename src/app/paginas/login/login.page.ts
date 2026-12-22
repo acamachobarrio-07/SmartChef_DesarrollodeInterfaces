@@ -34,7 +34,8 @@ export class LoginPage {
   private authService = inject(AuthService);
   private router = inject(Router);
   private sesion = inject(SesionService);
-  datos: LoginRequest = { nombre: '', contraseña: '' }; // con ngModel
+
+  datos: LoginRequest = { nombre: '', contraseña: '' };
   error = signal('');
   entrando = signal(false);
 
@@ -44,16 +45,16 @@ export class LoginPage {
 
     this.authService.login(this.datos).subscribe({
       next: respuesta => {
-        console.log(respuesta);
         this.authService.guardarToken(respuesta.token);
         this.sesion.iniciarSesion();
         this.entrando.set(false);
-        this.router.navigateByUrl('/app/especies', { replaceUrl: true });
+        const destino = this.authService.tieneRol('CHEF') ? '/inicio-chef' : '/app/inicio-login';
+        this.router.navigateByUrl(destino, { replaceUrl: true });
       },
       error: () => {
         this.entrando.set(false);
-        this.error.set('Email o contraseña incorrectos');
-      },
+        this.error.set('Usuario o contraseña incorrectos');
+      }
     });
   }
 }
