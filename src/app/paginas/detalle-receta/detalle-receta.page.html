@@ -32,276 +32,281 @@
 
     </a>
 
-    @if (receta; as r) {
-
-      <!-- TARJETA DEL DETALLE -->
-      <section class="tarjeta-detalle">
-
-        <!-- INFORMACIÓN SUPERIOR -->
-        <div class="encabezado-receta">
-
-          <!-- FOTO -->
-          <img
-            [src]="r.imagen"
-            [alt]="r.nombre"
-            class="foto-receta">
-
-          <div class="informacion">
-
-            <!-- NOMBRE -->
-            <h1>{{ r.nombre }}</h1>
-
-            <!-- DATOS -->
-            <div class="datos">
-
-              <span>
-                <ion-icon name="nutrition-outline"></ion-icon>
-                @if (r.raciones === 1) {
-                  1 ración
-                } @else if (r.raciones) {
-                  {{ r.raciones }} raciones
-                } @else {
-                  —
-                }
-              </span>
-
-              <span>
-                <span class="icono-euro">€</span>
-                @if (r.coste) {
-                  {{ r.coste }} €
-                } @else {
-                  —
-                }
-              </span>
-
-              <span>
-                <ion-icon name="time-outline"></ion-icon>
-                {{ r.tiempo }} min
-              </span>
-
-              <span>
-                <ion-icon name="checkmark-circle"></ion-icon>
-                {{ r.dificultad }}
-              </span>
-
-              <span class="calorias">
-                <ion-icon name="flame-outline"></ion-icon>
-                @if (r.calorias) {
-                  {{ r.calorias }} kcal por ración
-                } @else {
-                  — kcal
-                }
-              </span>
-
-            </div>
-
-            <!-- ETIQUETAS -->
-            <div class="etiquetas">
-
-              @if (r.rapido) {
-                <span class="rapido">Rápido</span>
-              }
-
-              @if (r.economico) {
-                <span class="economico">Económico</span>
-              }
-
-              @if (r.vegetariano) {
-                <span class="vegetariano">Vegetariano</span>
-              }
-
-              @if (r.sinGluten) {
-                <span class="sin-gluten">Sin gluten</span>
-              }
-
-            </div>
-
-          </div>
-
-        </div>
-
-        <!-- DESCRIPCIÓN -->
-        @if (r.descripcion) {
-          <p class="descripcion">{{ r.descripcion }}</p>
-        }
-
-        <!-- INGREDIENTES Y PASOS -->
-        <div class="contenido-preparacion">
-
-          <!-- INGREDIENTES -->
-          <div class="bloque-ingredientes">
-
-            <h2>Ingredientes</h2>
-
-            <ul>
-              @if (r.ingredientesReceta) {
-
-                @for (item of r.ingredientesReceta; track item.ingrediente.id) {
-                  <li>
-                    {{ item.ingrediente.nombre }}:
-                    {{ item.cantidad }} {{ unidades[item.ingrediente.unidad] }}
-                  </li>
-                }
-
-              } @else {
-
-                @for (nombre of r.ingredientes; track nombre) {
-                  <li>{{ nombre }}</li>
-                }
-
-              }
-            </ul>
-
-          </div>
-
-          <!-- PASO A PASO -->
-          <div class="columna-pasos">
-
-            @if (r.pasos) {
-
-              <div class="bloque-pasos">
-
-                <h2>
-                  Paso a paso
-                  <span class="contador-pasos">
-                    {{ pasoActual + 1 }}/{{ r.pasos.length }}
-                  </span>
-                </h2>
-
-                <ul aria-live="polite">
-                  <li>{{ r.pasos[pasoActual] }}</li>
-                </ul>
-
-              </div>
-
-              <!-- SIGUIENTE PASO -->
-              <button
-                type="button"
-                class="boton-paso"
-                (click)="avanzarPaso(r.pasos.length)">
-
-                @if (pasoActual === r.pasos.length - 1) {
-                  Inicio de la receta
-                } @else {
-                  Siguiente paso
-                }
-
-              </button>
-
-            } @else {
-
-              <div class="bloque-pasos">
-                <h2>Paso a paso</h2>
-                <ul>
-                  <li>El chef todavía está preparando los pasos de esta receta.</li>
-                </ul>
-              </div>
-
-            }
-
-          </div>
-
-        </div>
-
-        <!-- ACCIONES -->
-        @if (sesion.comprobarSesion()) {
-
-          <!-- CON SESIÓN: LOS BOTONES FUNCIONAN -->
-          <div class="acciones-receta">
-
-            <button
-              type="button"
-              class="boton-lista"
-              (click)="alternarLista()">
-
-              {{ listaGuardada ? 'En tu lista' : 'Guardar lista' }}
-
-            </button>
-
-            <div class="acciones-derecha">
-
-              <button
-                type="button"
-                class="accion"
-                (click)="alternarMeGusta()">
-
-                <span>Me gusta</span>
-
-                <ion-icon [name]="meGusta ? 'heart' : 'heart-outline'"></ion-icon>
-
-              </button>
-
-              <button
-                type="button"
-                class="accion"
-                (click)="abrirGuardar()">
-
-                <span>{{ guardada ? 'Guardada' : 'Guardar' }}</span>
-
-                <ion-icon [name]="guardada ? 'bookmark' : 'bookmark-outline'"></ion-icon>
-
-              </button>
-
-            </div>
-
-          </div>
-
-        } @else {
-
-          <!-- SIN SESIÓN: LLEVAN AL LOGIN -->
-          <div class="acciones-receta">
-
-            <a
-              routerLink="/login"
-              class="boton-lista"
-              aria-label="Iniciar sesión para guardar la lista">
-
-              Guardar lista
-
-            </a>
-
-            <div class="acciones-derecha">
-
-              <a
-                routerLink="/login"
-                class="accion"
-                aria-label="Iniciar sesión para dar me gusta">
-
-                <span>Me gusta</span>
-
-                <ion-icon name="heart-outline"></ion-icon>
-
-              </a>
-
-              <a
-                routerLink="/login"
-                class="accion"
-                aria-label="Iniciar sesión para guardar la receta">
-
-                <span>Guardar</span>
-
-                <ion-icon name="bookmark-outline"></ion-icon>
-
-              </a>
-
-            </div>
-
-          </div>
-
-        }
-
-      </section>
+    @if (cargando()) {
+
+      <!-- ESPERANDO A LA API -->
+      <div class="cargando">
+        <ion-spinner name="crescent"></ion-spinner>
+      </div>
 
     } @else {
 
-      <!-- EL ID NO EXISTE -->
-      <app-estado-vacio
-        icono="search-outline"
-        titulo="Receta no encontrada"
-        mensaje="Puede que el chef la haya retirado. Echa un vistazo a las demás recetas."
-        textoBoton="Ver todas las recetas"
-        enlace="/app/recetas">
-      </app-estado-vacio>
+      @if (receta(); as d) {
+
+        <!-- TARJETA DEL DETALLE -->
+        <section class="tarjeta-detalle">
+
+          <!-- INFORMACIÓN SUPERIOR -->
+          <div class="encabezado-receta">
+
+            <!-- FOTO -->
+            <!-- la API todavía no manda la foto -->
+            <div class="foto-receta sin-foto">
+              <ion-icon name="restaurant-outline"></ion-icon>
+            </div>
+
+            <div class="informacion">
+
+              <!-- NOMBRE -->
+              <h1>{{ d.receta.nombre }}</h1>
+
+              <!-- DATOS -->
+              <div class="datos">
+
+                <span>
+                  <ion-icon name="nutrition-outline"></ion-icon>
+                  @if (d.receta.raciones === 1) {
+                    1 ración
+                  } @else if (d.receta.raciones) {
+                    {{ d.receta.raciones }} raciones
+                  } @else {
+                    —
+                  }
+                </span>
+
+                <span>
+                  <span class="icono-euro">€</span>
+                  @if (d.costePorRacion) {
+                    {{ d.costePorRacion }} €
+                  } @else {
+                    —
+                  }
+                </span>
+
+                <span>
+                  <ion-icon name="time-outline"></ion-icon>
+                  {{ d.receta.tiempo ?? '—' }} min
+                </span>
+
+                @if (d.receta.dificultad; as dif) {
+                  <span>
+                    <ion-icon name="checkmark-circle"></ion-icon>
+                    {{ dificultades[dif] }}
+                  </span>
+                }
+
+                <span class="calorias">
+                  <ion-icon name="flame-outline"></ion-icon>
+                  @if (d.receta.calorias) {
+                    {{ d.receta.calorias }} kcal por ración
+                  } @else {
+                    — kcal
+                  }
+                </span>
+
+              </div>
+
+              <!-- ETIQUETAS -->
+              <div class="etiquetas">
+
+                @if (d.rapido) {
+                  <span class="rapido">Rápido</span>
+                }
+
+                @if (d.economico) {
+                  <span class="economico">Económico</span>
+                }
+
+                @if (d.vegetariano) {
+                  <span class="vegetariano">Vegetariano</span>
+                }
+
+                @if (d.sinGluten) {
+                  <span class="sin-gluten">Sin gluten</span>
+                }
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- DESCRIPCIÓN -->
+          @if (d.receta.descripcion) {
+            <p class="descripcion">{{ d.receta.descripcion }}</p>
+          }
+
+          <!-- INGREDIENTES Y PASOS -->
+          <div class="contenido-preparacion">
+
+            <!-- INGREDIENTES -->
+            <div class="bloque-ingredientes">
+
+              <h2>Ingredientes</h2>
+
+              <ul>
+                @for (item of d.ingredientes; track item.idIngrediente) {
+                  <li>
+                    {{ item.nombre }}:
+                    {{ item.cantidad }} {{ unidades[item.tipoCantidad] }}
+                  </li>
+                } @empty {
+                  <li>Esta receta todavía no tiene ingredientes.</li>
+                }
+              </ul>
+
+            </div>
+
+            <!-- PASO A PASO -->
+            <div class="columna-pasos">
+
+              @if (d.pasos.length > 0) {
+
+                <div class="bloque-pasos">
+
+                  <h2>
+                    Paso a paso
+                    <span class="contador-pasos">
+                      {{ pasoActual + 1 }}/{{ d.pasos.length }}
+                    </span>
+                  </h2>
+
+                  <ul aria-live="polite">
+                    <li>{{ d.pasos[pasoActual].descripcion }}</li>
+                  </ul>
+
+                </div>
+
+                <!-- SIGUIENTE PASO -->
+                <button
+                  type="button"
+                  class="boton-paso"
+                  (click)="avanzarPaso(d.pasos.length)">
+
+                  @if (pasoActual === d.pasos.length - 1) {
+                    Inicio de la receta
+                  } @else {
+                    Siguiente paso
+                  }
+
+                </button>
+
+              } @else {
+
+                <div class="bloque-pasos">
+                  <h2>Paso a paso</h2>
+                  <ul>
+                    <li>El chef todavía está preparando los pasos de esta receta.</li>
+                  </ul>
+                </div>
+
+              }
+
+            </div>
+
+          </div>
+
+          <!-- ACCIONES -->
+          @if (sesion.comprobarSesion()) {
+
+            <!-- CON SESIÓN: LOS BOTONES FUNCIONAN -->
+            <div class="acciones-receta">
+
+              <button
+                type="button"
+                class="boton-lista"
+                (click)="alternarLista()">
+
+                {{ listaGuardada ? 'En tu lista' : 'Guardar lista' }}
+
+              </button>
+
+              <div class="acciones-derecha">
+
+                <button
+                  type="button"
+                  class="accion"
+                  (click)="alternarMeGusta()">
+
+                  <span>Me gusta</span>
+
+                  <ion-icon [name]="meGusta ? 'heart' : 'heart-outline'"></ion-icon>
+
+                </button>
+
+                <button
+                  type="button"
+                  class="accion"
+                  (click)="abrirGuardar()">
+
+                  <span>{{ guardada ? 'Guardada' : 'Guardar' }}</span>
+
+                  <ion-icon [name]="guardada ? 'bookmark' : 'bookmark-outline'"></ion-icon>
+
+                </button>
+
+              </div>
+
+            </div>
+
+          } @else {
+
+            <!-- SIN SESIÓN: LLEVAN AL LOGIN -->
+            <div class="acciones-receta">
+
+              <a
+                routerLink="/login"
+                class="boton-lista"
+                aria-label="Iniciar sesión para guardar la lista">
+
+                Guardar lista
+
+              </a>
+
+              <div class="acciones-derecha">
+
+                <a
+                  routerLink="/login"
+                  class="accion"
+                  aria-label="Iniciar sesión para dar me gusta">
+
+                  <span>Me gusta</span>
+
+                  <ion-icon name="heart-outline"></ion-icon>
+
+                </a>
+
+                <a
+                  routerLink="/login"
+                  class="accion"
+                  aria-label="Iniciar sesión para guardar la receta">
+
+                  <span>Guardar</span>
+
+                  <ion-icon name="bookmark-outline"></ion-icon>
+
+                </a>
+
+              </div>
+
+            </div>
+
+          }
+
+        </section>
+
+      } @else {
+
+        <!-- EL ID NO EXISTE -->
+        <app-estado-vacio
+          icono="search-outline"
+          titulo="Receta no encontrada"
+          mensaje="Puede que el chef la haya retirado. Echa un vistazo a las demás recetas."
+          textoBoton="Ver todas las recetas"
+          enlace="/app/recetas">
+        </app-estado-vacio>
+
+      }
 
     }
 

@@ -22,13 +22,15 @@
     </div>
 
     <div class="formulario-login">
+
       <div class="campo">
         <ion-icon name="mail-outline"></ion-icon>
 
         <ion-input
-          type="email"
-          placeholder="Correo electrónico"
-          aria-label="Correo electrónico">
+          type="text"
+          placeholder="Nombre de usuario"
+          aria-label="Nombre de usuario"
+          [(ngModel)]="datos.nombre">
         </ion-input>
       </div>
 
@@ -38,7 +40,8 @@
         <ion-input
           type="password"
           placeholder="Contraseña"
-          aria-label="Contraseña">
+          aria-label="Contraseña"
+          [(ngModel)]="datos['contraseña']">
         </ion-input>
 
         <ion-icon name="eye-off-outline"></ion-icon>
@@ -52,11 +55,14 @@
 
       <div class="botones">
 
+        @if (error()) {
+          <ion-note color="danger">{{ error() }}</ion-note>
+        }
+
         <ion-button
           expand="block"
-          routerLink="/app/inicio-login"
-          routerDirection="root"
-          (click)="iniciarSesion()"
+          (click)="entrar()"
+          [disabled]="entrando()"
           class="iniciar-sesion">
           Iniciar sesión
         </ion-button>

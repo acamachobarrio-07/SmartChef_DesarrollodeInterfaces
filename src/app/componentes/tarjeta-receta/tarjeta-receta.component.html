@@ -1,9 +1,9 @@
 <article class="tarjeta-receta">
 
-  <img
-    [src]="receta().imagen"
-    [alt]="receta().nombre"
-    class="foto-receta">
+  <!-- la API todavía no manda la foto en el listado -->
+  <div class="foto-receta sin-foto">
+    <ion-icon name="restaurant-outline"></ion-icon>
+  </div>
 
   <div class="informacion">
 
@@ -13,34 +13,25 @@
 
       <span>
         <ion-icon name="time-outline"></ion-icon>
-        {{ receta().tiempo }} min
+        {{ receta().tiempo ?? '—' }} min
       </span>
 
-      <span>
-        <ion-icon name="checkmark-circle"></ion-icon>
-        {{ receta().dificultad }}
-      </span>
+      @if (receta().dificultad; as d) {
+        <span>
+          <ion-icon name="checkmark-circle"></ion-icon>
+          {{ dificultades[d] }}
+        </span>
+      }
 
     </div>
 
     <p class="ingredientes">
-      {{ receta().disponibles }} ingredientes disponibles
+      <ion-icon name="flame-outline"></ion-icon>
+      {{ receta().calorias ?? '—' }} kcal
+      @if (receta().raciones; as r) {
+        · {{ r }} {{ r === 1 ? 'ración' : 'raciones' }}
+      }
     </p>
-
-
-    <div class="etiquetas">
-
-      @if (receta().rapido) {
-        <span class="rapido">Rápido</span>
-      }
-
-      @if (receta().sinGluten) {
-        <span class="sin-gluten">Sin gluten</span>
-      } @else if (receta().economico) {
-        <span class="economico">Económico</span>
-      }
-
-    </div>
 
     @if (modo() === 'ver') {
 
@@ -55,24 +46,23 @@
 
     } @else if (modo() === 'modificar') {
 
+      <button
+        type="button"
+        class="ir-receta accion-chef">
+        Modificar receta
+        <ion-icon name="chevron-forward-circle"></ion-icon>
+      </button>
 
-        <button
-          type="button"
-          class="ir-receta accion-chef">
-          Modificar receta
-          <ion-icon name="chevron-forward-circle"></ion-icon>
-        </button>
+    } @else if (modo() === 'eliminar') {
 
-      } @else if (modo() === 'eliminar') {
+      <button
+        type="button"
+        class="ir-receta accion-chef accion-eliminar">
+        Eliminar receta
+        <ion-icon name="chevron-forward-circle"></ion-icon>
+      </button>
 
-        <button
-          type="button"
-          class="ir-receta accion-chef accion-eliminar">
-          Eliminar receta
-          <ion-icon name="chevron-forward-circle"></ion-icon>
-        </button>
-
-      }
+    }
 
   </div>
 

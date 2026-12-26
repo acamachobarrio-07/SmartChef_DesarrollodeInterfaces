@@ -30,15 +30,17 @@
 
       <div class="campo">
 
-        <label for="correo-chef">
-          Correo electrónico
+        <label for="usuario-chef">
+          Nombre de usuario
         </label>
 
         <input
-          id="correo-chef"
-          type="email"
-          placeholder="Introduce tu correo"
-          autocomplete="email">
+          id="usuario-chef"
+          name="nombre"
+          type="text"
+          placeholder="Introduce tu usuario"
+          autocomplete="username"
+          [(ngModel)]="datos.nombre">
 
       </div>
 
@@ -50,9 +52,11 @@
 
         <input
           id="contrasena-chef"
+          name="contrasena"
           type="password"
           placeholder="Introduce tu contraseña"
-          autocomplete="current-password">
+          autocomplete="current-password"
+          [(ngModel)]="datos['contraseña']">
 
       </div>
 
@@ -64,18 +68,21 @@
 
       </a>
 
-      <!-- acceso para el modo chef -->
+      @if (error()) {
+        <p class="error-login">{{ error() }}</p>
+      }
+
       <button
         type="button"
         class="boton-iniciar"
-        routerLink="/inicio-chef">
+        (click)="entrar()"
+        [disabled]="entrando()">
 
         Iniciar sesión
 
       </button>
 
 
-      <!-- volvemos al cliente -->
       <a
         routerLink="/home"
         class="volver-cliente">

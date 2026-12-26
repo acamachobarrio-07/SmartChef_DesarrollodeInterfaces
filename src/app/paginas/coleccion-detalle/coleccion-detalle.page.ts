@@ -10,7 +10,7 @@ import { ConfirmacionRecetaComponent } from '../../componentes/confirmacion-rece
 import { EstadoVacioComponent } from '../../componentes/estado-vacio/estado-vacio.component';
 
 import { Coleccion } from '../../modelos/coleccion';
-import { Receta } from '../../modelos/receta';
+import { RecetaDato } from '../../modelos/receta';
 import { COLECCIONES } from '../../datos/colecciones';
 
 @Component({
@@ -33,7 +33,7 @@ export class ColeccionDetallePage {
   id = input<string>();
 
   modalAbierto = false;
-  recetaSeleccionada: Receta | null = null;
+  recetaSeleccionada: RecetaDato | null = null;
   quitada = false;
 
   constructor() {
@@ -44,7 +44,7 @@ export class ColeccionDetallePage {
     return COLECCIONES.find(c => c.id === Number(this.id()));
   }
 
-  abrirQuitar(receta: Receta): void {
+  abrirQuitar(receta: RecetaDato): void {
     this.recetaSeleccionada = receta;
     this.quitada = false;
     this.modalAbierto = true;

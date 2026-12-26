@@ -1,15 +1,19 @@
-import { Component, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import {Component, inject, signal} from '@angular/core';
+import {Router, RouterLink} from '@angular/router';
+
 
 import {
   IonContent,
   IonInput,
   IonButton,
   IonIcon,
-  IonRouterLink
+  IonRouterLink, IonNote
 } from '@ionic/angular';
 
 import { SesionService } from '../../servicios/sesion.service';
+import {LoginRequest} from "../../modelos/auth";
+import {AuthService} from "../../servicios/auth.service";
+import {FormsModule} from "@angular/forms";
 
 @Component({
   selector: 'app-login',
@@ -21,19 +25,36 @@ import { SesionService } from '../../servicios/sesion.service';
     IonButton,
     IonIcon,
     RouterLink,
-    IonRouterLink
+    IonRouterLink,
+    FormsModule,
+    IonNote
   ]
 })
 export class LoginPage {
-
-  // Servicio para controlar la sesión
+  private authService = inject(AuthService);
+  private router = inject(Router);
   private sesion = inject(SesionService);
 
-  // Simular el inicio de sesión (la navegación la hace el routerLink del botón)
-  iniciarSesion(): void {
+  datos: LoginRequest = { nombre: '', contraseña: '' };
+  error = signal('');
+  entrando = signal(false);
 
-    this.sesion.iniciarSesion();
+  entrar() {
+    this.entrando.set(true);
+    this.error.set('');
 
+    this.authService.login(this.datos).subscribe({
+      next: respuesta => {
+        this.authService.guardarToken(respuesta.token);
+        this.sesion.iniciarSesion();
+        this.entrando.set(false);
+        const destino = this.authService.tieneRol('CHEF') ? '/inicio-chef' : '/app/inicio-login';
+        this.router.navigateByUrl(destino, { replaceUrl: true });
+      },
+      error: () => {
+        this.entrando.set(false);
+        this.error.set('Usuario o contraseña incorrectos');
+      }
+    });
   }
-
 }

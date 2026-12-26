@@ -28,47 +28,61 @@
 
       </div>
 
-      <!-- panel de filtros -->
+      <!-- panel de filtros: cada cambio vuelve a pedir las recetas a la API -->
       @if (panelFiltrosAbierto) {
 
         <div class="panel-filtros">
 
-          <!-- ahora mismo no filtra, es una maqueta -->
-          @for (filtro of filtros; track filtro.nombre) {
+          <button
+            type="button"
+            class="opcion-filtro"
+            (click)="filtros.vegetariano = !filtros.vegetariano; buscar()">
+            vegetariano
+            @if (filtros.vegetariano) { <span>✓</span> }
+          </button>
 
-            <button
-              type="button"
-              class="opcion-filtro"
-              (click)="alternar(filtro)">
+          <button
+            type="button"
+            class="opcion-filtro"
+            (click)="filtros.sinGluten = !filtros.sinGluten; buscar()">
+            sin gluten
+            @if (filtros.sinGluten) { <span>✓</span> }
+          </button>
 
-              {{ filtro.nombre }}
+          <button
+            type="button"
+            class="opcion-filtro"
+            (click)="filtros.rapido = !filtros.rapido; buscar()">
+            rápido
+            @if (filtros.rapido) { <span>✓</span> }
+          </button>
 
-              @if (filtro.marcado) {
-                <span>✓</span>
-              }
-
-            </button>
-
-          }
-
+          <button
+            type="button"
+            class="opcion-filtro"
+            (click)="filtros.economico = !filtros.economico; buscar()">
+            económico
+            @if (filtros.economico) { <span>✓</span> }
+          </button>
 
           <button
             type="button"
             class="opcion-filtro"
             (click)="mostrarDificultad = !mostrarDificultad">
-
             dificultad
-
           </button>
 
           @if (mostrarDificultad) {
 
-            <select aria-label="Dificultad">
+            <select
+              aria-label="Dificultad"
+              [(ngModel)]="filtros.dificultad"
+              (change)="buscar()">
 
-              <option value="Todas">Todas</option>
-              <option value="Fácil">Fácil</option>
-              <option value="Media">Media</option>
-              <option value="Difícil">Difícil</option>
+              <option value="">Todas</option>
+              <option value="FACIL">Fácil</option>
+              <option value="MEDIO">Media</option>
+              <option value="DIFICIL">Difícil</option>
 
             </select>
 
@@ -78,21 +92,22 @@
             type="button"
             class="opcion-filtro"
             (click)="mostrarTiempo = !mostrarTiempo">
-
             tiempo máximo
-
           </button>
 
           @if (mostrarTiempo) {
 
-            <select aria-label="Tiempo máximo">
+            <select
+              aria-label="Tiempo máximo"
+              [(ngModel)]="filtros.tiempoMax"
+              (change)="buscar()">
 
-              <option>Sin límite</option>
-              <option>5 minutos</option>
-              <option>10 minutos</option>
-              <option>20 minutos</option>
-              <option>30 minutos</option>
-              <option>60 minutos</option>
+              <option value="">Sin límite</option>
+              <option value="5">5 minutos</option>
+              <option value="10">10 minutos</option>
+              <option value="20">20 minutos</option>
+              <option value="30">30 minutos</option>
+              <option value="60">60 minutos</option>
 
             </select>
 
@@ -118,17 +133,40 @@
 
       <h1>Todas las recetas</h1>
 
-      @for (receta of recetas; track receta.id) {
+      @if (cargando()) {
 
-        <app-tarjeta-receta
-          [receta]="receta">
-        </app-tarjeta-receta>
+        <div class="cargando">
+          <ion-spinner name="crescent"></ion-spinner>
+        </div>
 
-      } @empty {
+      } @else if (error()) {
 
-        <p class="sin-resultados">
-          No se encontraron recetas con los filtros seleccionados.
-        </p>
+        <app-estado-vacio
+          icono="cloud-offline-outline"
+          titulo="Sin conexión"
+          [mensaje]="error()">
+          <ion-button fill="outline" (click)="buscar()">Reintentar</ion-button>
+        </app-estado-vacio>
+
+      } @else {
+
+        @for (receta of recetas(); track receta.id) {
+
+          <app-tarjeta-receta [receta]="receta"></app-tarjeta-receta>
+
+        } @empty {
+
+          <p class="sin-resultados">
+            No se encontraron recetas con los filtros seleccionados.
+          </p>
+
+        }
+
+        @if (hayMas()) {
+          <ion-button expand="block" fill="outline" (click)="cargarMas()">
+            Cargar más
+          </ion-button>
+        }
 
       }
 

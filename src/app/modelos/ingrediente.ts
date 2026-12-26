@@ -9,3 +9,11 @@ export interface Ingrediente {
   imagen?: string;
   categoria?: string;
 }
+
+export interface IngredienteDato {
+  id: number;
+  nombre: string;
+  tipoCantidad: 'GRAMOS' | 'MILILITROS' | 'UNIDADES';
+  calorias: number;
+  precio: number;
+}
