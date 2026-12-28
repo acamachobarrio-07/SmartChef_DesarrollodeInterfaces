@@ -1,7 +1,7 @@
 import {inject, Service} from "@angular/core";
 import {HttpClient} from "@angular/common/http";
 import {environment} from "../../environments/environment";
-import {LoginRequest, RegistroRequest, TokenRespuesta} from "../modelos/auth";
+import {LoginRequest, RegistroUsuarioRequest, TokenRespuesta} from "../modelos/auth";
 import {Observable} from "rxjs";
 
 @Service()
@@ -12,7 +12,7 @@ export class AuthService {
     return this.http.post<TokenRespuesta>(`${this.url}/login`, datos);
   }
 
-  registro(datos: RegistroRequest): Observable<void> {
+  registro(datos: RegistroUsuarioRequest): Observable<void> {
     return this.http.post<void>(`${this.url}/registro`, datos);
   }
 

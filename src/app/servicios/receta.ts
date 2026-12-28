@@ -12,7 +12,7 @@ export class RecetaService {
   private http = inject(HttpClient);
   private url = `${environment.apiUrl}/recetas`;   // → /api/v1/recetas
 
-  /** GET /recetas con filtros (endpoint 1) */
+  /** buscar recetas por filtros */
   buscar(filtros: FiltrosRecetas, pagina: number): Observable<Pagina<RecetaDato>> {
     let params = new HttpParams()
       .set('page', pagina)
@@ -40,7 +40,7 @@ export class RecetaService {
     return this.http.get<Pagina<RecetaDato>>(this.url, { params });
   }
 
-  /** GET /recetas/{id} (endpoint 2) */
+  /** obtener receta por id */
   obtener(id: number): Observable<RecetaDetalle> {
     return this.http.get<RecetaDetalle>(`${this.url}/${id}`);
   }
