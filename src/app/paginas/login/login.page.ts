@@ -50,10 +50,14 @@ export class LoginPage {
         this.entrando.set(false);
         const destino = this.authService.tieneRol('CHEF') ? '/inicio-chef' : '/app/inicio-login';
         this.router.navigateByUrl(destino, { replaceUrl: true });
+        console.log(this.datos);
+        console.log(respuesta.token);
+
       },
       error: () => {
         this.entrando.set(false);
         this.error.set('Usuario o contraseña incorrectos');
+        console.error()
       }
     });
   }

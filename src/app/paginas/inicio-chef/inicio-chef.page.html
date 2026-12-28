@@ -186,7 +186,7 @@
 
     <ion-content class="ion-padding">
 
-      @switch (pantalla) {
+      @switch (pantalla()) {
 
         @case ('lista') {
 
@@ -240,7 +240,7 @@
               <button
                 type="button"
                 class="boton-cancelar"
-                (click)="pantalla = 'lista'">
+                (click)="pantalla.set('lista')">
                 Cancelar
               </button>
 

@@ -6,11 +6,15 @@ import { environment } from '../../environments/environment';
 import { FiltrosRecetas, RecetaDato, RecetaDetalle, RecetaRequest } from '../modelos/receta';
 import { Pagina } from '../modelos/pagina';
 
+
+
 @Service()
 export class RecetaService {
 
   private http = inject(HttpClient);
   private url = `${environment.apiUrl}/recetas`;
+
+
 
   listar(): Observable<Pagina<RecetaDato>> {
     return this.http.get<Pagina<RecetaDato>>(this.url);

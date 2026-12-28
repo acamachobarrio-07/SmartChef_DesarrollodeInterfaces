@@ -65,7 +65,7 @@ export class InicioChefPage implements OnInit {
 
   modalRecetasAbierto = false;
   accion: 'modificar' | 'eliminar' = 'modificar';
-  pantalla = 'lista';
+  pantalla = signal('lista');
   recetaSeleccionada: RecetaDato | null = null;
 
   modalInformesAbierto = false;
@@ -152,7 +152,7 @@ export class InicioChefPage implements OnInit {
   // abrimos la lista de las recetas para modificar o eliminar
   abrirRecetas(accion: 'modificar' | 'eliminar'): void {
     this.accion = accion;
-    this.pantalla = 'lista';
+    this.pantalla.set('lista');
     this.recetaSeleccionada = null;
     this.modalRecetasAbierto = true;
   }
@@ -163,7 +163,7 @@ export class InicioChefPage implements OnInit {
     if (this.accion === 'modificar') {
       this.editar(receta);
     } else {
-      this.pantalla = 'aviso';
+      this.pantalla.set('aviso');
     }
   }
 
@@ -180,8 +180,9 @@ export class InicioChefPage implements OnInit {
     };
   }
 
-  private async avisar(mensaje: string) {
-    const toast = await this.toastCtrl.create({ message: mensaje, duration: 2000, color: 'success' });
+  //aviso de que la receta se ha eliminado correctamente, le pasamos como parámetro el color y el mensaje
+  private async avisar(mensaje: string, color = 'success') {
+    const toast = await this.toastCtrl.create({ message: mensaje, duration: 2000, color });
     await toast.present();
   }
 
@@ -190,10 +191,11 @@ export class InicioChefPage implements OnInit {
 
     this.recetaService.cambiarEstado(this.recetaSeleccionada.id).subscribe({
       next:() => {
+        console.log('RETIRADA', this.recetaSeleccionada);
         this.cargar();
-        this.pantalla = 'listo';
+        this.pantalla.set('listo');
     },
-      error: err => this.avisar(err.error?.detail ?? 'No se ha podido eliminar')});
+      error: err => this.avisar(err.error?.detail ?? 'No se ha podido eliminar', 'danger')});
     }
 
 }
