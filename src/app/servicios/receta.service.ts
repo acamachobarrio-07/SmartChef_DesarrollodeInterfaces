@@ -3,7 +3,13 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
 import { environment } from '../../environments/environment';
-import { FiltrosRecetas, RecetaDato, RecetaDetalle, RecetaRequest } from '../modelos/receta';
+import {
+  BuscarPorIngredientesResponse,
+  FiltrosRecetas,
+  RecetaDato,
+  RecetaDetalle,
+  RecetaRequest
+} from '../modelos/receta';
 import { Pagina } from '../modelos/pagina';
 
 
@@ -69,8 +75,9 @@ export class RecetaService {
     return this.http.patch<void>(`${this.url}/${id}`, {});
   }
 
-  // retirar(id: number): Observable<void> {
-  //   return this.http.patch<void>(`${this.url}/${id}`, {});
-  // }
-
+  // buscar por ingrediente
+  buscarPorIngredientes(ids:number[]):  Observable<BuscarPorIngredientesResponse[]>{
+    return this.http.post<BuscarPorIngredientesResponse[]>(`${this.url}/buscar-por-ingredientes`,
+       { idsIngredientes: ids });
+  }
 }

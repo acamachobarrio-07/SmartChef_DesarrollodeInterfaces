@@ -16,4 +16,5 @@ export interface IngredienteDato {
   tipoCantidad: 'GRAMOS' | 'MILILITROS' | 'UNIDADES';
   calorias: number;
   precio: number;
+  foto: string | null;
 }

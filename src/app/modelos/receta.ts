@@ -1,4 +1,4 @@
-import { Ingrediente } from './ingrediente';
+import {Ingrediente, IngredienteDato} from './ingrediente';
 
 // ingrediente de una receta con su cantidad
 export interface IngredienteReceta {
@@ -37,6 +37,7 @@ export interface RecetaDato {
   raciones: number | null;
   calorias: number | null;
   dificultad: 'FACIL' | 'MEDIO' | 'DIFICIL' | null;
+  foto: string[];
 }
 
 // IngredienteRecetaResponse
@@ -97,4 +98,25 @@ export interface RecetaRequest {
   dificultad: 'FACIL' | 'MEDIO' | 'DIFICIL' | '';
   ingredientes: IngredienteRecetaRequest[];
   pasos: PasoRecetaRequest[];
+}
+
+//BuscarPorIngredienteRequest
+
+export interface BuscarPorIngredientesRequest{
+
+  idUsuario?: number;
+  idsIngredientes: number[];
+
+}
+
+//BuscarPorIngredienteResponse
+
+export interface BuscarPorIngredientesResponse{
+
+  receta: RecetaDato;
+  ingredientesCoincidentes: number;
+  ingredientesTotales: number;
+  porcentajeCoincidencia: number;
+  ingredientesFaltantes: IngredienteDato[];
+
 }
