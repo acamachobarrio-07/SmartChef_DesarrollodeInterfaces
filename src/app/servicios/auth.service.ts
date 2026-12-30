@@ -39,4 +39,11 @@ export class AuthService {
     return this.roles().includes(rol);
   }
 
+  idUsuario(): number {
+    const token = this.token();
+    if (!token) return 0;
+    const json = atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'));
+    return JSON.parse(json).id ?? 0;
+  }
+
 }

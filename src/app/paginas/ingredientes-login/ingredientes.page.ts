@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { IonContent, IonIcon, IonModal, IonButton } from '@ionic/angular';
+import { IonContent, IonIcon, IonModal, IonButton, IonSpinner } from '@ionic/angular';
 
 import { addIcons } from 'ionicons';
 import { addCircle, nutritionOutline, trashOutline } from 'ionicons/icons';
@@ -9,8 +9,9 @@ import { CabeceraComponent } from '../../componentes/cabecera/cabecera.component
 import { FormularioIngredienteComponent } from '../../componentes/formulario-ingrediente/formulario-ingrediente.component';
 import { ConfirmacionRecetaComponent } from '../../componentes/confirmacion-receta/confirmacion-receta.component';
 
-import { ProductoDespensa } from '../../modelos/despensa';
-import { DESPENSA } from '../../datos/despensa';
+import { DespensaDato } from '../../modelos/despensa';
+import { DespensaService } from '../../servicios/despensa.service';
+import { AuthService } from '../../servicios/auth.service';
 
 @Component({
   selector: 'app-ingredientes-login',
@@ -21,15 +22,21 @@ import { DESPENSA } from '../../datos/despensa';
     IonContent,
     IonIcon,
     IonModal,
+    IonSpinner,
     RouterLink,
     CabeceraComponent,
     FormularioIngredienteComponent,
     ConfirmacionRecetaComponent
   ]
 })
-export class IngredientesPage {
+export class IngredientesPage implements OnInit {
 
-  despensa = DESPENSA;
+  private authService = inject(AuthService);
+  private despensaService = inject(DespensaService);
+
+  despensa = signal<DespensaDato[]>([]);
+  cargando = signal(true);
+  error = signal(false);
 
   unidades = {
     GRAMOS: 'gramos',
@@ -39,20 +46,41 @@ export class IngredientesPage {
 
   modalModificarAbierto = false;
   modalEliminarAbierto = false;
-  productoSeleccionado: ProductoDespensa | null = null;
+  productoSeleccionado: DespensaDato | null = null;
   hecho = false;
 
   constructor() {
     addIcons({ addCircle, nutritionOutline, trashOutline });
   }
 
-  abrirModificar(producto: ProductoDespensa): void {
+  ngOnInit() {
+    this.cargar();
+  }
+
+  cargar(): void {
+    this.cargando.set(true);
+
+    this.despensaService.listar(this.authService.idUsuario()).subscribe({
+      next: lista => {
+        console.log(lista);
+        this.despensa.set(lista);
+        this.cargando.set(false);
+      },
+      error: err => {
+        console.log('ERROR DESPENSA', err);
+        this.error.set(true);
+        this.cargando.set(false);
+      }
+    });
+  }
+
+  abrirModificar(producto: DespensaDato): void {
     this.productoSeleccionado = producto;
     this.hecho = false;
     this.modalModificarAbierto = true;
   }
 
-  abrirEliminar(producto: ProductoDespensa): void {
+  abrirEliminar(producto: DespensaDato): void {
     this.productoSeleccionado = producto;
     this.hecho = false;
     this.modalEliminarAbierto = true;

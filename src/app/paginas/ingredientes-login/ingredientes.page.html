@@ -18,70 +18,83 @@
 
       </button>
 
-      @for (producto of despensa; track producto.ingrediente.id) {
+      @if (cargando()) {
 
-        <article class="producto">
+        <div class="cargando">
+          <ion-spinner name="crescent"></ion-spinner>
+        </div>
 
-          <div class="foto-producto">
+      } @else if (error()) {
 
-            @if (producto.ingrediente.imagen) {
-              <img
-                [src]="producto.ingrediente.imagen"
-                [alt]="producto.ingrediente.nombre">
-            } @else {
-              <ion-icon name="nutrition-outline"></ion-icon>
-            }
+        <div class="sin-resultados">
+          <p>No se ha podido cargar tu despensa.</p>
+          <ion-button fill="outline" (click)="cargar()">Reintentar</ion-button>
+        </div>
 
-          </div>
+      } @else {
 
-          <div class="datos-producto">
+        @for (producto of despensa(); track producto.id) {
 
-            <div class="fila-datos">
+          <article class="producto">
 
-              <div class="nombre">
-                <span>{{ producto.ingrediente.nombre }}</span>
+            <div class="foto-producto">
+
+              @if (producto.ingrediente.foto) {
+                <img
+                  [src]="producto.ingrediente.foto"
+                  [alt]="producto.ingrediente.nombre">
+              } @else {
+                <ion-icon name="nutrition-outline"></ion-icon>
+              }
+
+            </div>
+
+            <div class="datos-producto">
+
+              <div class="fila-datos">
+
+                <div class="nombre">
+                  <span>{{ producto.ingrediente.nombre }}</span>
+                </div>
+
+                <span class="fecha">{{ producto.caducidad }}</span>
+
+                <span class="cantidad">
+                  {{ producto.cantidad }}
+                  {{ unidades[producto.ingrediente.tipoCantidad] }}
+                </span>
+
               </div>
 
-              <span class="fecha">{{ producto.caducidad }}</span>
+              <div class="botones-producto">
 
-              <span class="cantidad">
-                {{ producto.cantidad }}
-                {{ unidades[producto.ingrediente.unidad] }}
-              </span>
+                <button
+                  type="button"
+                  class="boton-modificar"
+                  (click)="abrirModificar(producto)">
+                  Modificar
+                </button>
 
-            </div>
+                <button
+                  type="button"
+                  class="boton-eliminar"
+                  (click)="abrirEliminar(producto)">
+                  Eliminar
+                </button>
 
-            <div class="botones-producto">
-
-              <button
-                type="button"
-                class="boton-modificar"
-                (click)="abrirModificar(producto)">
-
-                Modificar
-
-              </button>
-
-              <button
-                type="button"
-                class="boton-eliminar"
-                (click)="abrirEliminar(producto)">
-
-                Eliminar
-
-              </button>
+              </div>
 
             </div>
 
-          </div>
+          </article>
 
-        </article>
+        } @empty {
 
-      } @empty {
+          <p class="sin-resultados">
+            Tu despensa está vacía. Pulsa «Añadir» para empezar.
+          </p>
 
-        <p class="sin-resultados">
-          Tu despensa está vacía. Pulsa «Añadir» para empezar.
-        </p>
+        }
 
       }
 
@@ -92,46 +105,46 @@
 </ion-content>
 
 
-<!-- modal confirmación, mismo que añadir -->
-<ion-modal
-  [isOpen]="modalModificarAbierto"
-  (didDismiss)="modalModificarAbierto = false"
-  [initialBreakpoint]="0.75"
-  [breakpoints]="[0, 0.75, 1]">
+<!--&lt;!&ndash; modal confirmación, mismo que añadir &ndash;&gt;-->
+<!--<ion-modal-->
+<!--  [isOpen]="modalModificarAbierto"-->
+<!--  (didDismiss)="modalModificarAbierto = false"-->
+<!--  [initialBreakpoint]="0.75"-->
+<!--  [breakpoints]="[0, 0.75, 1]">-->
 
-  <ng-template>
+<!--  <ng-template>-->
 
-    <ion-content class="ion-padding">
+<!--    <ion-content class="ion-padding">-->
 
-      @if (productoSeleccionado; as p) {
+<!--      @if (productoSeleccionado; as p) {-->
 
-        @if (!hecho) {
+<!--        @if (!hecho) {-->
 
-          <app-formulario-ingrediente
-            [ingrediente]="p.ingrediente"
-            titulo="Modificar ingrediente">
-            <ion-button class="boton-ventana" expand="block" (click)="hecho = true">Guardar cambios</ion-button>
-            <ion-button class="boton-ventana" expand="block" fill="clear" (click)="modalModificarAbierto = false">Cancelar</ion-button>
-          </app-formulario-ingrediente>
+<!--          <app-formulario-ingrediente-->
+<!--            [ingrediente]="p.ingrediente"-->
+<!--            titulo="Modificar ingrediente">-->
+<!--            <ion-button class="boton-ventana" expand="block" (click)="hecho = true">Guardar cambios</ion-button>-->
+<!--            <ion-button class="boton-ventana" expand="block" fill="clear" (click)="modalModificarAbierto = false">Cancelar</ion-button>-->
+<!--          </app-formulario-ingrediente>-->
 
-        } @else {
+<!--        } @else {-->
 
-          <app-confirmacion-receta
-            mensaje="Ingrediente modificado correctamente.">
-            <ion-button class="boton-ventana" expand="block" (click)="modalModificarAbierto = false">
-              Aceptar
-            </ion-button>
-          </app-confirmacion-receta>
+<!--          <app-confirmacion-receta-->
+<!--            mensaje="Ingrediente modificado correctamente.">-->
+<!--            <ion-button class="boton-ventana" expand="block" (click)="modalModificarAbierto = false">-->
+<!--              Aceptar-->
+<!--            </ion-button>-->
+<!--          </app-confirmacion-receta>-->
 
-        }
+<!--        }-->
 
-      }
+<!--      }-->
 
-    </ion-content>
+<!--    </ion-content>-->
 
-  </ng-template>
+<!--  </ng-template>-->
 
-</ion-modal>
+<!--</ion-modal>-->
 
 
 <!-- modal para eliminar-->
