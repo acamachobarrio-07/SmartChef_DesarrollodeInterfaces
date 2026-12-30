@@ -174,6 +174,209 @@ ion-content {
   color: #e94343;
 }
 
+/* BOTÓN ¿QUÉ COCINO HOY? */
+
+.boton-cocinar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  width: 100%;
+  margin-bottom: 26px;
+  padding: 16px;
+
+  background: var(--chef-anadir-fondo);
+  border: 1px solid var(--chef-anadir-borde);
+  border-radius: 16px;
+
+  color: var(--app-texto);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.boton-cocinar ion-icon {
+  flex-shrink: 0;
+  padding: 12px;
+
+  background: var(--chef-anadir-icono);
+  border-radius: 12px;
+
+  color: var(--chef-verde-texto);
+  font-size: 24px;
+}
+
+.boton-cocinar strong {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 16px;
+}
+
+.boton-cocinar span {
+  color: var(--app-texto-secundario);
+  font-size: 13px;
+}
+
+/* VENTANA ¿QUÉ COCINO HOY? */
+
+.cocinar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  max-width: 430px;
+  margin: 0 auto;
+  padding: 8px 4px 30px;
+
+  color: var(--app-texto);
+}
+
+.cocinar h2 {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.texto-ayuda {
+  margin: 0;
+  color: var(--app-texto-secundario);
+  font-size: 13px;
+}
+
+/* buscador */
+
+.buscador-cocinar {
+  display: flex;
+  gap: 8px;
+}
+
+.buscador-cocinar input {
+  flex: 1;
+  min-width: 0;
+  min-height: 45px;
+  padding: 0 12px;
+
+  background: var(--app-campo);
+  border: 1px solid var(--app-borde);
+  border-radius: 12px;
+  outline: none;
+
+  color: var(--app-texto);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.buscador-cocinar input:focus {
+  border-color: var(--ion-color-primary);
+}
+
+.buscador-cocinar button {
+  padding: 0 16px;
+
+  background: var(--ion-color-primary);
+  border: none;
+  border-radius: 12px;
+
+  color: var(--ion-color-primary-contrast);
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* resultados del buscador */
+
+.resultados-cocinar {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  background: var(--app-campo);
+  border: 1px solid var(--app-borde);
+  border-radius: 12px;
+}
+
+.resultados-cocinar button {
+  padding: 11px 12px;
+
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--app-borde);
+
+  color: var(--app-texto);
+  font-family: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.resultados-cocinar button:last-child {
+  border-bottom: none;
+}
+
+/* ingredientes elegidos */
+
+.elegidos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.elegidos ion-chip {
+  --background: var(--chef-verde-suave);
+  --color: var(--chef-verde-texto);
+  margin: 0;
+  font-weight: 600;
+}
+
+/* cargando */
+
+.cargando-cocinar {
+  display: flex;
+  justify-content: center;
+  padding: 20px 0;
+}
+
+/* cada sugerencia */
+
+.sugerencia {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  padding: 12px;
+
+  background: var(--app-superficie);
+  border: 1px solid var(--app-borde);
+  border-radius: 14px;
+}
+
+.coincidencia {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.coincidencia strong {
+  padding: 4px 10px;
+
+  background: var(--chef-verde-suave);
+  border-radius: 10px;
+
+  color: var(--chef-verde-texto);
+  font-size: 15px;
+}
+
+.coincidencia span {
+  color: var(--app-texto-secundario);
+  font-size: 13px;
+}
+
+.faltan {
+  margin: 0;
+  color: var(--chef-eliminar-texto);
+  font-size: 13px;
+}
+
 /* Modo oscuro */
 
 :host-context(.ion-palette-dark) .avatar-menu {

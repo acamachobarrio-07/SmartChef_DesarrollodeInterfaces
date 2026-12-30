@@ -6,7 +6,7 @@ import {
   IonIcon,
   IonSearchbar,
   IonPopover,
-  IonRouterLink
+  IonRouterLink, IonSpinner, IonButton, IonNote, IonChip, IonModal
 } from '@ionic/angular';
 
 import { addIcons } from 'ionicons';
@@ -15,7 +15,7 @@ import {
   notificationsOutline,
   chevronForwardCircle,
   createOutline,
-  logOutOutline
+  logOutOutline, closeCircle, restaurantOutline
 } from 'ionicons/icons';
 
 import { TarjetaRecetaComponent } from '../../componentes/tarjeta-receta/tarjeta-receta.component';
@@ -24,6 +24,7 @@ import { RecetaService } from '../../servicios/receta.service';
 import { SesionService } from '../../servicios/sesion.service';
 import {IngredienteService} from "../../servicios/ingrediente.service";
 import {IngredienteDato} from "../../modelos/ingrediente";
+import {FormsModule} from "@angular/forms";
 
 @Component({
   selector: 'app-inicio-login',
@@ -36,7 +37,13 @@ import {IngredienteDato} from "../../modelos/ingrediente";
     IonPopover,
     RouterLink,
     IonRouterLink,
-    TarjetaRecetaComponent
+    TarjetaRecetaComponent,
+    IonSpinner,
+    IonButton,
+    IonNote,
+    IonChip,
+    FormsModule,
+    IonModal
   ]
 })
 export class InicioLoginPage implements OnInit {
@@ -49,8 +56,6 @@ export class InicioLoginPage implements OnInit {
 
   // recetas que llegan de la API
   recetas = signal<RecetaDato[]>([]);
-
-  //¿Qué cocino hoy?
 
   // ¿Qué cocino hoy?
   modalCocinarAbierto = signal(false);
@@ -68,7 +73,9 @@ export class InicioLoginPage implements OnInit {
       notificationsOutline,
       chevronForwardCircle,
       createOutline,
-      logOutOutline
+      logOutOutline,
+      closeCircle,
+      restaurantOutline
     });
   }
 
@@ -101,4 +108,45 @@ export class InicioLoginPage implements OnInit {
 
   }
 
+  elegirIngrediente(ingrediente:IngredienteDato){
+
+    const yaEsta=this.elegidos().some(e => e.id === ingrediente.id);
+
+    if (!yaEsta){
+      this.elegidos.set([...this.elegidos(), ingrediente]);
+    }
+
+    this.textoIngrediente = '';
+    this.resultadosIngredientes.set([]);
+
+  }
+
+  quitarIngrediente(id:number){
+
+    const restantes = this.elegidos().filter(e => e.id !== id);
+    this.elegidos.set(restantes)
+
+  }
+
+  cocinar(){
+
+    const ids = this.elegidos().map(e => e.id);
+    this.buscando.set(true);
+    this.errorCocinar.set('');
+
+    this.recetaService.buscarPorIngredientes(ids).subscribe({
+      next: lista => {
+        console.log('SUGERENCIAS', lista);
+        this.buscando.set(false);
+        this.haBuscado.set(true);
+        this.sugerencias.set(lista);
+      },
+
+      error: err => {
+      console.log('ERROR', err);
+      this.buscando.set(false);
+      this.errorCocinar.set(err.error?.detail ?? 'No se han podido buscar las recetas');
+    }
+    });
+  }
 }

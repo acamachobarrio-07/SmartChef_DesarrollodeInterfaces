@@ -28,6 +28,21 @@
       class="buscador">
     </ion-searchbar>
 
+    <!-- ¿qué cocino hoy? -->
+    <button
+      type="button"
+      class="boton-cocinar"
+      (click)="abrirCocinar()">
+
+      <ion-icon name="restaurant-outline"></ion-icon>
+
+      <div>
+        <strong>¿Qué cocino hoy?</strong>
+        <span>Dime qué ingredientes tienes y te busco recetas</span>
+      </div>
+
+    </button>
+
     <section class="recomendaciones">
 
       <h1>Recomendaciones de recetas</h1>
@@ -104,3 +119,112 @@
   </ng-template>
 
 </ion-popover>
+
+
+
+<!-- VENTANA ¿QUÉ COCINO HOY? -->
+<ion-modal
+  [isOpen]="modalCocinarAbierto()"
+  [initialBreakpoint]="0.85"
+  [breakpoints]="[0, 0.85, 1]"
+  (didDismiss)="modalCocinarAbierto.set(false)">
+
+  <ng-template>
+
+    <ion-content class="ion-padding">
+
+      <div class="cocinar">
+
+        <h2>¿Qué cocino hoy?</h2>
+        <p class="texto-ayuda">Busca los ingredientes que tienes y añádelos.</p>
+
+        <!-- buscador de ingredientes - Lo teniamos implementado en el modo CHEF -->
+        <div class="buscador-cocinar">
+          <input
+            type="text"
+            placeholder="Ej. tomate"
+            [(ngModel)]="textoIngrediente"
+            (keyup.enter)="buscarIngredientes()">
+          <button type="button" (click)="buscarIngredientes()">Buscar</button>
+        </div>
+
+        @if (resultadosIngredientes().length > 0) {
+          <div class="resultados-cocinar">
+            @for (ingrediente of resultadosIngredientes(); track ingrediente.id) {
+              <button type="button" (click)="elegirIngrediente(ingrediente)">
+                {{ ingrediente.nombre }}
+              </button>
+            }
+          </div>
+        }
+
+        <!-- ingredientes elegidos -->
+        <div class="elegidos">
+          @for (ingrediente of elegidos(); track ingrediente.id) {
+            <ion-chip (click)="quitarIngrediente(ingrediente.id)">
+              {{ ingrediente.nombre }}
+              <ion-icon name="close-circle"></ion-icon>
+            </ion-chip>
+          } @empty {
+            <p class="texto-ayuda">Todavía no has añadido ingredientes.</p>
+          }
+        </div>
+
+        @if (errorCocinar()) {
+          <ion-note color="danger">{{ errorCocinar() }}</ion-note>
+        }
+
+        <ion-button
+          expand="block"
+          class="boton-ventana"
+          (click)="cocinar()"
+          [disabled]="elegidos().length === 0 || buscando()">
+          ¿Qué cocino?
+        </ion-button>
+
+        <!-- resultados -->
+        @if (buscando()) {
+          <div class="cargando-cocinar">
+            <ion-spinner></ion-spinner>
+          </div>
+        } @else if (haBuscado()) {
+
+          @for (sugerencia of sugerencias(); track sugerencia.receta.id) {
+
+            <div class="sugerencia">
+
+              <div class="coincidencia">
+                <strong>{{ sugerencia.porcentajeCoincidencia }}%</strong>
+                <span>
+                  Tienes {{ sugerencia.ingredientesCoincidentes }}
+                  de {{ sugerencia.ingredientesTotales }} ingredientes
+                </span>
+              </div>
+
+              <app-tarjeta-receta [receta]="sugerencia.receta"></app-tarjeta-receta>
+
+              @if (sugerencia.ingredientesFaltantes.length > 0) {
+                <p class="faltan">
+                  Te falta:
+                  @for (falta of sugerencia.ingredientesFaltantes; track falta.id; let ultimo = $last) {
+                    {{ falta.nombre }}@if (!ultimo) {, }
+                  }
+                </p>
+              }
+
+            </div>
+
+          } @empty {
+            <p class="texto-ayuda">No hay recetas con esos ingredientes.</p>
+          }
+
+        }
+
+      </div>
+
+    </ion-content>
+
+  </ng-template>
+
+</ion-modal>
+

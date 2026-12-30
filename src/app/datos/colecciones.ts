@@ -4,12 +4,12 @@ import { RecetaDato } from '../modelos/receta';
 // Recetas de ejemplo con la forma de la API, hasta conectar GET /colecciones
 const ARROZ_BROCOLI: RecetaDato = {
   id: 10, nombre: 'Arroz integral con brócoli y tofu', descripcion: null,
-  tiempo: 30, raciones: 3, calorias: 410, dificultad: 'MEDIO'
+  tiempo: 30, raciones: 3, calorias: 410, dificultad: 'MEDIO', fotos:[]
 };
 
 const BACALAO_TOMATE: RecetaDato = {
   id: 52, nombre: 'Bacalao con tomate al horno', descripcion: null,
-  tiempo: 35, raciones: 2, calorias: 370, dificultad: 'MEDIO'
+  tiempo: 35, raciones: 2, calorias: 370, dificultad: 'MEDIO', fotos:[]
 };
 
 // Colecciones del usuario. "Favoritos" existe siempre y no se puede borrar.

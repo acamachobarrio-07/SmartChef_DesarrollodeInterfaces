@@ -37,7 +37,7 @@ export interface RecetaDato {
   raciones: number | null;
   calorias: number | null;
   dificultad: 'FACIL' | 'MEDIO' | 'DIFICIL' | null;
-  foto: string[];
+  fotos: string[];
 }
 
 // IngredienteRecetaResponse
