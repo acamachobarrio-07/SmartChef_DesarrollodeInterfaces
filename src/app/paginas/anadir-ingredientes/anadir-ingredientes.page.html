@@ -6,47 +6,32 @@
 
     <h1>Añadir ingredientes</h1>
 
-    <div class="columnas">
+    <!-- buscador (GET /ingredientes?texto=) -->
+    <ion-searchbar
+      class="buscador-ingredientes"
+      placeholder="Buscar ingrediente..."
+      [(ngModel)]="textoBusqueda"
+      (ionInput)="buscar()">
+    </ion-searchbar>
 
-      <section class="columna-categorias">
+    <section class="columna-ingredientes">
 
-        <h2>Categoría</h2>
+      @for (ingrediente of resultados(); track ingrediente.id) {
 
-        @for (categoria of categorias; track categoria.nombre) {
+        <app-tarjeta-ingrediente
+          [ingrediente]="ingrediente"
+          (click)="abrirAnadir(ingrediente)">
+        </app-tarjeta-ingrediente>
 
-          <app-tarjeta-categoria
-            [nombre]="categoria.nombre"
-            [imagen]="categoria.imagen"
-            [seleccionada]="categoriaSeleccionada === categoria.nombre"
-            (click)="cambiarCategoria(categoria.nombre)">
-          </app-tarjeta-categoria>
+      } @empty {
 
-        }
+        <p class="sin-ingredientes">
+          No hay ingredientes con ese nombre.
+        </p>
 
-      </section>
+      }
 
-      <section class="columna-ingredientes">
-
-        <h2>Ingredientes</h2>
-
-        @for (ingrediente of ingredientesCategoria; track ingrediente.id) {
-
-          <app-tarjeta-ingrediente
-            [ingrediente]="ingrediente"
-            (click)="abrirAnadir(ingrediente)">
-          </app-tarjeta-ingrediente>
-
-        } @empty {
-
-          <p class="sin-ingredientes">
-            No hay ingredientes en esta categoría.
-          </p>
-
-        }
-
-      </section>
-
-    </div>
+    </section>
 
   </div>
 
@@ -66,13 +51,20 @@
 
       @if (ingredienteSeleccionado; as i) {
 
-        @if (!anadido) {
+        @if (!anadido()) {
 
-<!--          <app-formulario-ingrediente-->
-<!--            [ingrediente]="i">-->
-<!--            <ion-button class="boton-ventana" expand="block" (click)="anadido = true">Añadir</ion-button>-->
-<!--            <ion-button class="boton-ventana" expand="block" fill="clear" (click)="modalAbierto = false">Cancelar</ion-button>-->
-<!--          </app-formulario-ingrediente>-->
+          <app-formulario-ingrediente
+            [ingrediente]="i"
+            [formulario]="formularioDespensa">
+            <ion-button
+              class="boton-ventana"
+              expand="block"
+              (click)="anadir()"
+              [disabled]="formularioDespensa.cantidad <= 0">
+              Añadir
+            </ion-button>
+            <ion-button class="boton-ventana" expand="block" fill="clear" (click)="modalAbierto = false">Cancelar</ion-button>
+          </app-formulario-ingrediente>
 
         } @else {
 

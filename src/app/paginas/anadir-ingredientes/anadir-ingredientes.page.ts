@@ -1,5 +1,5 @@
-import { Component, inject, OnInit } from '@angular/core';
-import { IonContent, IonModal, IonButton } from '@ionic/angular';
+import {Component, inject, OnInit, signal} from '@angular/core';
+import {IonContent, IonModal, IonButton, IonSearchbar} from '@ionic/angular';
 import { IngredienteService } from '../../servicios/ingrediente.service';
 import { CabeceraComponent } from '../../componentes/cabecera/cabecera.component';
 import { TarjetaCategoriaComponent } from '../../componentes/tarjeta-categoria/tarjeta-categoria.component';
@@ -7,8 +7,12 @@ import { TarjetaIngredienteComponent } from '../../componentes/tarjeta-ingredien
 import { FormularioIngredienteComponent } from '../../componentes/formulario-ingrediente/formulario-ingrediente.component';
 import { ConfirmacionRecetaComponent } from '../../componentes/confirmacion-receta/confirmacion-receta.component';
 
-import { Ingrediente } from '../../modelos/ingrediente';
+import {Ingrediente, IngredienteDato} from '../../modelos/ingrediente';
 import { INGREDIENTES } from '../../datos/ingredientes';
+import {DespensaService} from "../../servicios/despensa.service";
+import {AuthService} from "../../servicios/auth.service";
+import {ActualizarDespensaRequest} from "../../modelos/despensa";
+import {FormsModule} from "@angular/forms";
 
 @Component({
   selector: 'app-anadir-ingredientes',
@@ -22,69 +26,61 @@ import { INGREDIENTES } from '../../datos/ingredientes';
     TarjetaCategoriaComponent,
     TarjetaIngredienteComponent,
     FormularioIngredienteComponent,
-    ConfirmacionRecetaComponent
+    ConfirmacionRecetaComponent,
+    FormsModule,
+    IonSearchbar
   ]
 })
 export class AnadirIngredientesPage implements OnInit {
 
   private ingredienteService = inject(IngredienteService);
-
-  ingredientes = INGREDIENTES;
-
-  categoriaSeleccionada = 'Verduras';
-
-  categorias = [
-    {
-      nombre: 'Verduras',
-      imagen: 'assets/fotos/ingredientes/tomates.png'
-    },
-    {
-      nombre: 'Frutas',
-      imagen: 'assets/fotos/ingredientes/aguacate.png'
-    },
-    {
-      nombre: 'Carne',
-      imagen: ''
-    },
-    {
-      nombre: 'Pescado',
-      imagen: ''
-    },
-    {
-      nombre: 'Legumbres',
-      imagen: 'assets/fotos/ingredientes/garbanzos.png'
-    },
-    {
-      nombre: 'Otros',
-      imagen: 'assets/fotos/ingredientes/huevos.png'
-    }
-  ];
+  private despensaService = inject(DespensaService);
+  private authService = inject(AuthService);
+  textoBusqueda='';
+  resultados=signal<IngredienteDato[]>([]);
+  formularioDespensa: ActualizarDespensaRequest = {cantidad: 0, caducidad: null };
 
   modalAbierto = false;
-  ingredienteSeleccionado: Ingrediente | null = null;
-  anadido = false;
+  ingredienteSeleccionado: IngredienteDato | null=null;
+  anadido = signal(false);
 
-  // PRUEBA TEMPORAL: borrar cuando se vea en la consola
   ngOnInit(): void {
-    this.ingredienteService.buscar('', 0).subscribe(p => console.log('TODOS', p.content));
-    this.ingredienteService.buscar('tom', 0).subscribe(p => console.log('TEXTO', p.content));
+     this.buscar();
   }
 
-  get ingredientesCategoria(): Ingrediente[] {
-    return this.ingredientes.filter(
-      ingrediente =>
-        ingrediente.categoria === this.categoriaSeleccionada
-    );
+  buscar(){
+
+    this.ingredienteService.buscar(this.textoBusqueda, 0).subscribe(
+      pagina=>{
+        this.resultados.set(pagina.content)
+      })
+
   }
 
-  cambiarCategoria(nombre: string): void {
-    this.categoriaSeleccionada = nombre;
-  }
 
-  abrirAnadir(ingrediente: Ingrediente): void {
+  abrirAnadir(ingrediente: IngredienteDato): void {
     this.ingredienteSeleccionado = ingrediente;
-    this.anadido = false;
+    this.formularioDespensa={cantidad: 0, caducidad: null};
+    this.anadido.set(false);
     this.modalAbierto = true;
+  }
+
+  anadir(): void {
+    if (!this.ingredienteSeleccionado) return;
+
+    this.despensaService.guardar(
+      this.authService.idUsuario(),
+      this.ingredienteSeleccionado.id,
+      {
+        cantidad: this.formularioDespensa.cantidad,
+        caducidad: this.formularioDespensa.caducidad?.substring(0, 10) ?? null      }
+    ).subscribe({
+      next: () => {
+        console.log('añadido', this.ingredienteSeleccionado);
+        this.anadido.set(true);
+      },
+      error: err => console.log('ERROR GUARDAR CAMBIOS', err)
+    });
   }
 
 }

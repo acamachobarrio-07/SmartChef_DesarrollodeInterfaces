@@ -1,9 +1,9 @@
 <div class="tarjeta-ingrediente">
 
   <div class="foto-ingrediente">
-    @if (ingrediente().imagen) {
+    @if (ingrediente().foto) {
       <img
-        [src]="ingrediente().imagen"
+        [src]="ingrediente().foto"
         [alt]="ingrediente().nombre">
     } @else {
       <ion-icon name="nutrition-outline"></ion-icon>

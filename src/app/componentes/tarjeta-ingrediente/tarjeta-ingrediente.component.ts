@@ -2,9 +2,9 @@ import { Component, input } from '@angular/core';
 import { IonIcon } from '@ionic/angular';
 
 import { addIcons } from 'ionicons';
-import { addCircle } from 'ionicons/icons';
+import {addCircle, nutritionOutline} from 'ionicons/icons';
 
-import { Ingrediente } from '../../modelos/ingrediente';
+import {IngredienteDato} from '../../modelos/ingrediente';
 
 @Component({
   selector: 'app-tarjeta-ingrediente',
@@ -16,11 +16,12 @@ import { Ingrediente } from '../../modelos/ingrediente';
 })
 export class TarjetaIngredienteComponent {
 
-  ingrediente = input.required<Ingrediente>();
+  ingrediente = input.required<IngredienteDato>();
 
   constructor() {
     addIcons({
-      addCircle
+      addCircle,
+      nutritionOutline
     });
   }
 
