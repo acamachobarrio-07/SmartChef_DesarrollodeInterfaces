@@ -105,46 +105,47 @@
 </ion-content>
 
 
-<!--&lt;!&ndash; modal confirmación, mismo que añadir &ndash;&gt;-->
-<!--<ion-modal-->
-<!--  [isOpen]="modalModificarAbierto"-->
-<!--  (didDismiss)="modalModificarAbierto = false"-->
-<!--  [initialBreakpoint]="0.75"-->
-<!--  [breakpoints]="[0, 0.75, 1]">-->
+<!-- modal confirmación, mismo que añadir -->
+<ion-modal
+  [isOpen]="modalModificarAbierto"
+  (didDismiss)="modalModificarAbierto = false"
+  [initialBreakpoint]="0.75"
+  [breakpoints]="[0, 0.75, 1]">
 
-<!--  <ng-template>-->
+  <ng-template>
 
-<!--    <ion-content class="ion-padding">-->
+    <ion-content class="ion-padding">
 
-<!--      @if (productoSeleccionado; as p) {-->
+      @if (productoSeleccionado; as p) {
 
-<!--        @if (!hecho) {-->
+        @if (!hecho()) {
 
-<!--          <app-formulario-ingrediente-->
-<!--            [ingrediente]="p.ingrediente"-->
-<!--            titulo="Modificar ingrediente">-->
-<!--            <ion-button class="boton-ventana" expand="block" (click)="hecho = true">Guardar cambios</ion-button>-->
-<!--            <ion-button class="boton-ventana" expand="block" fill="clear" (click)="modalModificarAbierto = false">Cancelar</ion-button>-->
-<!--          </app-formulario-ingrediente>-->
+          <app-formulario-ingrediente
+            [formulario]="formularioDespensa"
+            [ingrediente]="p.ingrediente"
+            titulo="Modificar ingrediente">
+            <ion-button class="boton-ventana" expand="block" (click)="guardarCambios()" >Guardar cambios</ion-button>
+            <ion-button class="boton-ventana" expand="block" fill="clear" (click)="modalModificarAbierto = false">Cancelar</ion-button>
+          </app-formulario-ingrediente>
 
-<!--        } @else {-->
+        } @else {
 
-<!--          <app-confirmacion-receta-->
-<!--            mensaje="Ingrediente modificado correctamente.">-->
-<!--            <ion-button class="boton-ventana" expand="block" (click)="modalModificarAbierto = false">-->
-<!--              Aceptar-->
-<!--            </ion-button>-->
-<!--          </app-confirmacion-receta>-->
+          <app-confirmacion-receta
+            mensaje="Ingrediente modificado correctamente.">
+            <ion-button class="boton-ventana" expand="block" (click)="modalModificarAbierto = false">
+              Aceptar
+            </ion-button>
+          </app-confirmacion-receta>
 
-<!--        }-->
+        }
 
-<!--      }-->
+      }
 
-<!--    </ion-content>-->
+    </ion-content>
 
-<!--  </ng-template>-->
+  </ng-template>
 
-<!--</ion-modal>-->
+</ion-modal>
 
 
 <!-- modal para eliminar-->
@@ -158,7 +159,7 @@
 
     <ion-content class="ion-padding">
 
-      @if (!hecho) {
+      @if (!hecho()) {
 
         <div class="aviso-eliminar">
 
@@ -190,7 +191,7 @@
             <button
               type="button"
               class="boton-confirmar-eliminar"
-              (click)="hecho = true">
+              (click)=eliminar()>
 
               Eliminar
 

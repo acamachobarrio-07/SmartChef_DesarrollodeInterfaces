@@ -7,15 +7,15 @@ import {
   IonItem,
   IonLabel,
   IonList,
-  IonModal,
-  IonSelect,
-  IonSelectOption
+  IonModal
 } from '@ionic/angular';
 
 import { addIcons } from 'ionicons';
 import { nutritionOutline } from 'ionicons/icons';
 
-import { Ingrediente } from '../../modelos/ingrediente';
+import {IngredienteDato} from '../../modelos/ingrediente';
+import {ActualizarDespensaRequest} from "../../modelos/despensa";
+import {FormsModule} from "@angular/forms";
 
 @Component({
   selector: 'app-formulario-ingrediente',
@@ -30,20 +30,29 @@ import { Ingrediente } from '../../modelos/ingrediente';
     IonLabel,
     IonList,
     IonModal,
-    IonSelect,
-    IonSelectOption
+    FormsModule
   ]
 })
 export class FormularioIngredienteComponent {
 
-  // ingrediente que añadimos o modificamos
-  ingrediente = input.required<Ingrediente>();
+  ingrediente= input.required<IngredienteDato>();
 
-  // opcional, por defecto será añadir
+  formulario = input.required<ActualizarDespensaRequest>();
+
   titulo = input<string>('Añadir ingrediente');
+
+  unidades = {
+    GRAMOS: 'gramos',
+    MILILITROS: 'mililitros',
+    UNIDADES: 'unidades'
+  };
 
   constructor() {
     addIcons({ nutritionOutline });
+  }
+
+  cambiarFecha(event: any): void {
+    this.formulario().caducidad = event.detail.value;
   }
 
 }

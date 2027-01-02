@@ -9,7 +9,7 @@ import { CabeceraComponent } from '../../componentes/cabecera/cabecera.component
 import { FormularioIngredienteComponent } from '../../componentes/formulario-ingrediente/formulario-ingrediente.component';
 import { ConfirmacionRecetaComponent } from '../../componentes/confirmacion-receta/confirmacion-receta.component';
 
-import { DespensaDato } from '../../modelos/despensa';
+import {ActualizarDespensaRequest, DespensaDato} from '../../modelos/despensa';
 import { DespensaService } from '../../servicios/despensa.service';
 import { AuthService } from '../../servicios/auth.service';
 
@@ -47,7 +47,8 @@ export class IngredientesPage implements OnInit {
   modalModificarAbierto = false;
   modalEliminarAbierto = false;
   productoSeleccionado: DespensaDato | null = null;
-  hecho = false;
+  formularioDespensa: ActualizarDespensaRequest = {cantidad: 0, caducidad: null };
+  hecho = signal(false);
 
   constructor() {
     addIcons({ addCircle, nutritionOutline, trashOutline });
@@ -74,15 +75,52 @@ export class IngredientesPage implements OnInit {
     });
   }
 
+  eliminar(): void {
+    if (!this.productoSeleccionado) return;
+
+    this.despensaService.guardar(this.authService.idUsuario(), this.productoSeleccionado.ingrediente.id, { cantidad: 0, caducidad: null }).subscribe({
+      next: () => {
+        console.log('ELIMINADO', this.productoSeleccionado);
+        this.cargar();
+        this.hecho.set(true);
+      },
+      error: err => console.log('ERROR ELIMINAR', err)
+    });
+  }
+
+  guardarCambios(): void {
+    if (!this.productoSeleccionado) return;
+
+    this.despensaService.guardar(
+      this.authService.idUsuario(),
+      this.productoSeleccionado.ingrediente.id,
+      {
+        cantidad: this.formularioDespensa.cantidad,
+        caducidad: this.formularioDespensa.caducidad
+      }
+    ).subscribe({
+      next: () => {
+        console.log('MODIFICADO', this.productoSeleccionado);
+        console.log('ENVIANDO', this.formularioDespensa);
+        this.cargar();
+        this.hecho.set(true);
+      },
+      error: err => console.log('ERROR GUARDAR CAMBIOS', err)
+    });
+  }
+
+
   abrirModificar(producto: DespensaDato): void {
     this.productoSeleccionado = producto;
-    this.hecho = false;
+    this.hecho.set(false);
+    this.formularioDespensa.cantidad = producto.cantidad;
+    this.formularioDespensa.caducidad = producto.caducidad;
     this.modalModificarAbierto = true;
   }
 
   abrirEliminar(producto: DespensaDato): void {
     this.productoSeleccionado = producto;
-    this.hecho = false;
+    this.hecho.set(false);
     this.modalEliminarAbierto = true;
   }
 
